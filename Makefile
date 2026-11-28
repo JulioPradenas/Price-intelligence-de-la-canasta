@@ -3,7 +3,7 @@
 DBT = uv run dbt $(1) --project-dir dbt/pic_dbt --profiles-dir dbt/pic_dbt
 
 dbt-seed:
-	$(call DBT,seed)
+	$(call DBT,seed --full-refresh)
 
 dbt-test:
 	$(call DBT,test)

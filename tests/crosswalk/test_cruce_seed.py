@@ -36,3 +36,17 @@ def test_pairs_are_unique_and_confidence_is_valid(seed):
     assert not seed.duplicated(["producto_consumidor", "unidad_consumidor", "producto_mayorista", "unidad_mayorista"]).any()
     assert set(seed["confianza"]) <= {"alta", "media", "baja"}
     assert (seed["factor_a_base"] > 0).all()
+
+
+def test_no_pair_outside_plausible_ratio_without_a_note(seed):
+    out_of_range = (seed["ratio_p50"] < 1) | (seed["ratio_p50"] > 8)
+
+    assert seed.loc[out_of_range, "nota"].notna().all()
+    assert (seed.loc[out_of_range, "confianza"] == "baja").all()
+
+
+def test_validated_pairs_have_plausible_retail_wholesale_ratio(seed):
+    trusted = seed[seed["confianza"].isin(["alta", "media"])]
+
+    assert trusted["ratio_p50"].between(1, 5).all()
+    assert (trusted["semanas_validadas"] > 0).all()

@@ -27,6 +27,15 @@ seeds:
         calidad: varchar
         unidad_consumidor: varchar
         unidad_mayorista: varchar
+        unidad_base: varchar
+        factor_a_base: double
+        fuente_factor: varchar
+        confianza: varchar
+        filas_mayorista: bigint
+        participacion_mayorista: double
+        semanas_validadas: bigint
+        ratio_p50: double
+        nota: varchar
     mapa_odepa_ipc:
       +column_types:
         codigo_producto_ipc: varchar
