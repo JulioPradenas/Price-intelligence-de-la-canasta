@@ -8,6 +8,23 @@ CONSUMIDOR_TABLE = f"{BRONZE_SCHEMA}.odepa_consumidor"
 MAYORISTA_TABLE = f"{BRONZE_SCHEMA}.odepa_mayorista"
 
 
+INDICADORES_TABLE = f"{BRONZE_SCHEMA}.indicadores"
+INE_ISUP_TABLE = f"{BRONZE_SCHEMA}.ine_isup"
+INE_ISUP_REGIONES_TABLE = f"{BRONZE_SCHEMA}.ine_isup_regiones"
+
+
+def replace_table(con: duckdb.DuckDBPyConnection, frame, table: str, ingested_at: datetime | None = None) -> int:
+    """Reemplaza `table` completa con `frame` (fuentes sin particiones por año) y agrega `_ingested_at`."""
+    ingested_at = ingested_at or datetime.now(UTC)
+    con.execute(f"CREATE SCHEMA IF NOT EXISTS {BRONZE_SCHEMA}")
+    con.register("_frame", frame)
+    try:
+        con.execute(f"CREATE OR REPLACE TABLE {table} AS SELECT *, CAST(? AS TIMESTAMPTZ) AS _ingested_at FROM _frame", [ingested_at])
+    finally:
+        con.unregister("_frame")
+    return con.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
+
+
 def _quote(identifier: str) -> str:
     return '"' + identifier.replace('"', '""') + '"'
 

@@ -55,6 +55,37 @@ Detalle en `notebooks/01_eda_consumidor.ipynb`.
 Implicancias para el cruce (Fase 3): la clave de producto tiene tres niveles (producto, variedad, calidad), el precio viene por unidad de comercialización
 no homogénea y la frecuencia es diaria, así que hay que agregar a semana (lunes a viernes) y convertir a $/kg antes de comparar con el consumidor.
 
-## INE e indicadores
+## INE: Índice de Ventas de Supermercados (ISUP)
 
-Se documentan al cargarse (Fase 2, día 3).
+El ISUP mide **ventas** de supermercados (no precios), base promedio 2018 = 100, a precios corrientes y constantes.
+
+| Campo | Valor |
+|---|---|
+| Página | `https://regiones.ine.cl/maule/estadisticas-regionales/economia/comercio-servicios-y-turismo/ventas-de-supermercados` |
+| Archivo | `tabulado-índice-de-ventas-de-supermercados-(isup)-<mes>-<año>.xlsx`; el asset busca el enlace en la página en cada corrida |
+| Último dato | septiembre 2026 (cifras provisionales o rectificadas, columna `estado`) |
+| `bronze.ine_isup` | Serie mensual enero 2018 a septiembre 2026 (103 filas) **solo de la región del tabulado (Maule)** |
+| `bronze.ine_isup_regiones` | Índice del último mes para las 16 regiones, a precios corrientes y constantes |
+
+Limitación: no encontré el tabulado nacional (el sitio nacional del INE arma los enlaces con JavaScript). Cada dirección regional publica su propio libro con la serie de su región,
+y la hoja de regiones trae solo el último mes. Para usar el ISUP como regresor exógeno de otra región habría que sumar el libro de esa región (el patrón de la URL cambia por región).
+Las cifras de enero 2018 a octubre 2023 son referenciales según el propio INE.
+
+## Indicadores (mindicador.cl)
+
+| Campo | Valor |
+|---|---|
+| API | `https://mindicador.cl/api/{indicador}/{año}`, sin clave |
+| Indicadores | `dolar` (dólar observado, $), `uf` ($), `ipc` (variación mensual, %) |
+| Tabla bronze | `bronze.indicadores` con columnas `codigo`, `fecha`, `valor` (texto) |
+| Cobertura cargada | 2008 a 2026 |
+
+Último dato por indicador al 28-nov-2026:
+
+| Indicador | Último dato | Nota |
+|---|---|---|
+| `dolar` | 2026-11-30 | La API trae una fecha posterior a hoy (valor proyectado) |
+| `uf` | 2026-12-09 | La UF se publica por adelantado |
+| `ipc` | **2025-12-01** | **mindicador no tiene el IPC de 2026** (la serie de 2026 viene vacía). No se cumple "último dato publicado" para IPC |
+
+Para el IPC 2026 hay que usar otra fuente (INE o Banco Central) si algún modelo lo necesita; hasta entonces cualquier deflactación debe terminar en diciembre de 2025.

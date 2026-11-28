@@ -5,6 +5,8 @@ import duckdb
 from dagster import ConfigurableResource
 
 from pic.ingest.ckan import CKAN_BASE
+from pic.ingest.ine import ISUP_PAGE
+from pic.ingest.mindicador import MINDICADOR_BASE
 
 LOCK_RETRY_SECONDS = 120
 
@@ -30,3 +32,9 @@ class OdepaCkanResource(ConfigurableResource):
     raw_dir: str = "data/raw"
     package_id: str = "precios-consumidor"
     mayorista_package_id: str = "precios-mayoristas-de-frutas-y-hortalizas"
+
+
+class ExternalSourcesResource(ConfigurableResource):
+    mindicador_base_url: str = MINDICADOR_BASE
+    ine_isup_page: str = ISUP_PAGE
+    raw_dir: str = "data/raw"
