@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: fct_precio_semanal
+    description: Panel de modelamiento semanal por serie, con calendario y flag de elegibilidad.
+    columns:
+      - name: serie_id
+        tests: [not_null]
+      - name: semana_inicio
+        tests:
+          - not_null
+      - name: log_precio
+        tests: [not_null]
+      - name: es_elegible
+        tests: [not_null]
