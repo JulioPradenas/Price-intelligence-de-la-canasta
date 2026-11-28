@@ -23,6 +23,11 @@ from pic.crosswalk.units import KG, LITER, UNIT, UnitFactor, parse_unit, to_base
         ("$/cien unidades (volumen en unidades)", UNIT, 100),
         ("$/mil (volumen en unidades)", UNIT, 1000),
         ("$/docena", UNIT, 12),
+        ("$/cien (a granel)", UNIT, 100),
+        ("$/cien matas", UNIT, 100),
+        ("$/docena de matas", UNIT, 12),
+        ("$/media docena de matas", UNIT, 6),
+        ("$/caja 20 docenas", UNIT, 240),
     ],
 )
 def test_parse_unit_converts_what_the_text_declares(text, base, factor):
@@ -47,7 +52,7 @@ def test_ranges_and_composites_use_midpoint_and_are_not_exact(text, factor):
 
 
 @pytest.mark.parametrize(
-    "text", ["$/atado", "$/paquete", "$/docena de atados", "$/docena de matas", "$/caja 36 atados", "$/media docena de atados", ""]
+    "text", ["$/atado", "$/paquete", "$/docena de atados", "$/caja 36 atados", "$/media docena de atados", ""]
 )
 def test_units_without_a_declared_quantity_are_not_converted(text):
     assert parse_unit(text).convertible is False

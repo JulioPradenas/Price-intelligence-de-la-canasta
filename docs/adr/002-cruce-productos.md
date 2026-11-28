@@ -10,7 +10,7 @@ La transmisión mayorista a retail (Fase 9) y el índice de canasta necesitan am
 ## Decisión
 
 1. **Ámbito.** Solo frutas y hortalizas con el mismo nombre base en ambos lados (sin tildes ni mayúsculas), calidad `Primera`, desde 2014-07-21 (ADR 001). Hay 46 productos en común, 12 solo en el consumidor (aceitunas) y 37 solo en el mayorista.
-2. **Factor desde el texto de la unidad, sin supuestos de peso.** `pic.crosswalk.units.parse_unit` convierte lo que la unidad declara: `$/caja 20 kilos` es 20 kg, `$/cien` es 100 unidades, `$/botella 900 ml` es 0,9 litros. Si el texto no trae cantidad (`$/atado`, `$/paquete`, `$/docena de atados`, `$/caja 36 atados`) no se convierte y el par no entra al seed.
+2. **Factor desde el texto de la unidad, sin supuestos de peso.** `pic.crosswalk.units.parse_unit` convierte lo que la unidad declara: `$/caja 20 kilos` es 20 kg, `$/cien` es 100 unidades, `$/botella 900 ml` es 0,9 litros. Si el texto no trae cantidad (`$/atado`, `$/paquete`, `$/docena de atados`, `$/caja 36 atados`) no se convierte. Las matas (plantas) cuentan como unidades: `$/docena de matas` son 12 y el par no entra al seed.
    Esto descarta pares que necesitarían un peso por unidad inventado. A cambio, productos como acelga, perejil o cilantro quedan fuera del cruce.
 3. **Misma unidad base en ambos lados.** Un consumidor en `$/kilo` solo se cruza con unidades mayoristas en kilos, y uno en `$/unidad` solo con unidades en unidades. No se convierte entre kilos y unidades.
 4. **Unidades relevantes.** Se conservan las unidades mayoristas con al menos 2 % de las filas del producto.
@@ -22,13 +22,13 @@ La transmisión mayorista a retail (Fase 9) y el índice de canasta necesitan am
 
 | Medida | Valor |
 |---|---|
-| Pares | 186 en 40 productos del consumidor (155 en kg, 31 en unidades) |
-| Confianza | 178 alta, 3 media, 5 baja |
+| Pares | 187 en 40 productos del consumidor (155 en kg, 32 en unidades) |
+| Confianza | 179 alta, 3 media, 5 baja |
 | Ratio retail/mayorista (pares alta y media) | mínimo 1,01; mediana 2,16; máximo 4,23. Ninguno sobre 5 |
 | Pares con ratio < 1 | 2: plátano (`$/caja 20 kilos`, 0,98) y choclo (`$/saco 50 unidades`, 1,00). Marcados `baja` con nota |
 | Pares sin semanas en común | 3 de maracuyá. Marcados `baja` |
 
-Productos con menor ratio mediano: plátano 0,98, apio 1,01, mango 1,28, coliflor 1,52, repollo 1,53. Con mayor: uva 3,14, zapallo italiano 3,11, mandarina 2,80, tuna 2,55.
+Productos con menor ratio mediano: plátano 0,98, mango 1,28, apio 1,32, coliflor 1,52, repollo 1,53. Con mayor: uva 3,14, zapallo italiano 3,11, mandarina 2,80, tuna 2,55.
 
 El ratio de plátano menor que 1 no se pudo explicar con los datos: las hipótesis son calidad, calibre u origen distintos entre ambos lados o un peso real de la caja distinto del declarado. Mientras no se revise, esos pares quedan fuera del índice.
 

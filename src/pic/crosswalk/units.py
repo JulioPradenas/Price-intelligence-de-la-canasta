@@ -11,13 +11,17 @@ _VOLUME = re.compile(rf"({_NUMBER}) (litros?|ml|cc)\b", re.IGNORECASE)
 _LITER_PRICE = re.compile(r"^\$/litro\b", re.IGNORECASE)
 _COUNT = re.compile(rf"^\$/[a-záéíóúñ ]+? ({_NUMBER}) unidades\b", re.IGNORECASE)
 _CANASTILLOS = re.compile(rf"({_NUMBER}) canastillos ({_NUMBER}) gramos", re.IGNORECASE)
-_SUFFIX = re.compile(r"\s*\(volumen en unidades\)|\s+en rama")
+_SUFFIX = re.compile(r"\s*\(volumen en unidades\)|\s*\(a granel\)|\s+en rama")
+_DOZENS = re.compile(rf"^\$/[a-záéíóúñ ]+? ({_NUMBER}) docenas\b", re.IGNORECASE)
 _PER_PACK = {
     "$/unidad": 1,
     "$/cien": 100,
     "$/cien unidades": 100,
     "$/mil": 1000,
+    "$/cien matas": 100,
     "$/docena": 12,
+    "$/docena de matas": 12,
+    "$/media docena de matas": 6,
 }
 
 
@@ -72,6 +76,8 @@ def parse_unit(text: str) -> UnitFactor:
         return UnitFactor(LITER, _num(match[1]) / 1000 if match[2].lower() in ("ml", "cc") else _num(match[1]))
     if match := _COUNT.match(unit):
         return UnitFactor(UNIT, _num(match[1]))
+    if match := _DOZENS.match(unit):
+        return UnitFactor(UNIT, _num(match[1]) * 12)
     return UNKNOWN
 
 
