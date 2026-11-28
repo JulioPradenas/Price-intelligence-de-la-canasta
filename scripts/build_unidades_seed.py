@@ -1,4 +1,5 @@
-"""Genera dbt/pic_dbt/seeds/unidades.csv: unidad ODEPA (consumidor y mayorista) -> unidad base y factor, con `pic.crosswalk.units.parse_unit`.
+"""Genera dbt/pic_dbt/seeds/unidades.csv: unidad ODEPA (consumidor y mayorista) a unidad base y factor,
+con `pic.crosswalk.units.parse_unit`.
 
     uv run python scripts/build_unidades_seed.py
 

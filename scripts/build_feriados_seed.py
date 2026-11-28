@@ -1,6 +1,6 @@
 """Genera dbt/pic_dbt/seeds/feriados_chile.csv con los feriados de Chile 2008-2027 desde la librería `holidays`.
 
-    uv run python scripts/build_feriados_seed.py
+uv run python scripts/build_feriados_seed.py
 """
 
 from pathlib import Path
