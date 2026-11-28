@@ -47,3 +47,16 @@ El test `fct_indice_canasta_suma_contribuciones` verifica que Σ contribuciones 
 | Variación interanual desde 2022 | 0,98 |
 
 El índice sube más que el IPC general (interanual medio 6,5 % frente a 4,6 %), lo esperable para una canasta solo de alimentos en un período de alza de precios de alimentos. Para comparar con el IPC de alimentos hay que cargar el subíndice del INE, que no está en bronze.
+
+## Brecha entre canales (Fase 5, día 3)
+
+`gold.fct_brecha_canal`: ratio precio supermercado / feria libre por producto y región (misma serie de producto y unidad en ambos canales), semanal desde 2014-07-21.
+
+| Medida | Valor |
+|---|---|
+| Filas | 232.821 (3.590 combinaciones región x producto x unidad) |
+| Filas con percentiles (al menos 26 semanas previas) | 152.074 |
+| Ratio mediano supermercado / feria | 1,47 |
+| Semanas con ratio sobre su propio p90 rodante | 12,4 % de las filas con percentiles |
+
+`ratio_p50_104s` y `ratio_p90_104s` se calculan con una ventana de 728 días que termina el día anterior a la semana evaluada. El test `fct_brecha_canal_sin_leakage` recalcula los percentiles de una muestra de filas solo con semanas previas y exige coincidencia.

@@ -27,3 +27,12 @@ models:
         tests: [not_null]
       - name: contribucion
         tests: [not_null]
+
+  - name: fct_brecha_canal
+    description: >
+      Ratio precio supermercado / feria libre por producto y región, con p50 y p90 rodantes de 104 semanas calculados solo con semanas anteriores.
+    columns:
+      - name: ratio_sup_feria
+        tests: [not_null]
+      - name: n_semanas_previas
+        tests: [not_null]
