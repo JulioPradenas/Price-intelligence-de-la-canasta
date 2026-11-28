@@ -71,6 +71,33 @@ Limitación: no encontré el tabulado nacional (el sitio nacional del INE arma l
 y la hoja de regiones trae solo el último mes. Para usar el ISUP como regresor exógeno de otra región habría que sumar el libro de esa región (el patrón de la URL cambia por región).
 Las cifras de enero 2018 a octubre 2023 son referenciales según el propio INE.
 
+## INE: ponderadores del IPC de alimentos (seed de dbt)
+
+| Campo | Valor |
+|---|---|
+| Fuente | Manual Metodológico IPC base anual 2023=100, Anexo 2 (canasta completa con ponderaciones), PDF del INE |
+| Seeds | `dbt/pic_dbt/seeds/ponderadores_ipc.csv` (81 productos IPC de la división 1) y `mapa_odepa_ipc.csv` (161 productos base de ODEPA) |
+| Generación | `uv run --with pypdf python scripts/build_ipc_seeds.py` (valida que cada nivel sume al superior) |
+| Carga | `make dbt-seed` (esquema `silver`); `make dbt-test` corre unicidad, no nulos y la integridad referencial del mapa |
+
+La división 1 (alimentos y bebidas no alcohólicas) pesa 22,15348 % del IPC total; `ponderacion_pct_alimentos` reexpresa cada producto como % de esa división.
+
+**Cobertura del mapa ODEPA a IPC**
+
+| Medida | Valor |
+|---|---|
+| Productos IPC con al menos un producto ODEPA | 36 de 81 |
+| Peso cubierto, % del IPC total | 13,02 |
+| **Peso cubierto, % de la división 1** | **58,8** |
+| Peso cubierto, % del grupo 1.1 Alimentos (sin bebidas) | 65,4 |
+| Productos ODEPA sin equivalente IPC | 14 de 161 (0,68 % de las filas): Cordero, Quinoa y las 12 variantes de Aceituna |
+
+Lo que ODEPA no mide y por eso queda fuera del 41 % restante: comidas preparadas y platos listos, snacks, repostería, cecinas, lácteos procesados no listados, bebidas, confites y helados, entre otros.
+
+Reglas del mapa: carnes, pan, lácteos y abarrotes se asignan por nombre al producto IPC equivalente. Las frutas y hortalizas con producto propio en el IPC (palta, plátano, limón, naranja,
+manzana, pera, tomate, lechuga, cebolla, zapallo, zanahoria, pimiento, zapallo italiano, papa) van a ese producto; el resto va a "Frutas de estación" o "Verduras de estación".
+Melón, sandía y pepino dulce, que ODEPA clasifica como hortalizas, se asignan a "Frutas de estación". Miel se asimila a endulzantes.
+
 ## Indicadores (mindicador.cl)
 
 | Campo | Valor |

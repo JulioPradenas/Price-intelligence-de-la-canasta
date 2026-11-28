@@ -1,0 +1,37 @@
+name: pic_dbt
+version: "0.1.0"
+config-version: 2
+profile: pic_dbt
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: target
+clean-targets: [target, dbt_packages]
+
+seeds:
+  pic_dbt:
+    +schema: silver
+    ponderadores_ipc:
+      +column_types:
+        codigo_producto: varchar
+        codigo_subclase: varchar
+        codigo_clase: varchar
+        codigo_grupo: varchar
+    mapa_odepa_ipc:
+      +column_types:
+        codigo_producto_ipc: varchar
+        nota: varchar
+
+models:
+  pic_dbt:
+    staging:
+      +materialized: view
+      +schema: silver
+    silver:
+      +materialized: table
+      +schema: silver
+    gold:
+      +materialized: table
+      +schema: gold

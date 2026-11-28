@@ -1,0 +1,9 @@
+pic_dbt:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      # Relativo al directorio desde donde se corre dbt (la raíz del repo, vía `make dbt-*`).
+      path: "{{ env_var('WAREHOUSE_PATH', 'data/warehouse/pic.duckdb') }}"
+      schema: main
+      threads: 1

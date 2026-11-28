@@ -1,0 +1,28 @@
+version: 2
+
+seeds:
+  - name: ponderadores_ipc
+    description: >
+      Ponderadores del IPC base anual 2023=100 (INE) para la división 1 (alimentos y bebidas no alcohólicas), a nivel de producto IPC.
+      Fuente: Manual Metodológico IPC base 2023, Anexo 2. ponderacion_pct es el peso en el IPC total (la división suma 22,15348);
+      ponderacion_pct_alimentos es el peso dentro de la división.
+    columns:
+      - name: codigo_producto
+        tests: [unique, not_null]
+      - name: ponderacion_pct
+        tests: [not_null]
+
+  - name: mapa_odepa_ipc
+    description: >
+      Asignación de cada producto base de ODEPA (consumidor) a un producto IPC. codigo_producto_ipc vacío = sin equivalente en la canasta IPC.
+    columns:
+      - name: producto_odepa
+        tests: [not_null]
+      - name: codigo_producto_ipc
+        tests:
+          - relationships:
+              arguments:
+                to: ref('ponderadores_ipc')
+                field: codigo_producto
+              config:
+                where: "codigo_producto_ipc is not null and codigo_producto_ipc <> ''"
