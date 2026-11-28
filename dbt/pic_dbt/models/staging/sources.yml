@@ -1,0 +1,23 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: Tablas crudas (todo texto) cargadas por los assets de Dagster. Cada fila trae _source_year e _ingested_at.
+    schema: bronze
+    tables:
+      - name: odepa_consumidor
+        description: Precios semanales al consumidor de ODEPA, 2008 a hoy.
+        columns:
+          - name: _source_year
+            tests: [not_null]
+      - name: odepa_mayorista
+        description: Precios diarios mayoristas de frutas y hortalizas de ODEPA, 2008 a hoy.
+        columns:
+          - name: _source_year
+            tests: [not_null]
+      - name: indicadores
+        description: Dólar, UF e IPC (mindicador.cl).
+      - name: ine_isup
+        description: Índice de Ventas de Supermercados del INE, serie de una región.
+      - name: ine_isup_regiones
+        description: ISUP del último mes por región.
