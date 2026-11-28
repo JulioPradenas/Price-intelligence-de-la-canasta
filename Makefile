@@ -1,12 +1,12 @@
-.PHONY: setup gcp test lint dagster
+.PHONY: setup bq-sandbox test lint dagster
 
 setup:
 	uv sync
-	mkdir -p .dagster_home data/raw
+	mkdir -p .dagster_home data/raw data/warehouse
 	test -f .env || cp .env.example .env
 
-gcp:
-	set -a && . ./.env && set +a && ./scripts/setup_gcp.sh
+bq-sandbox:
+	set -a && . ./.env && set +a && ./scripts/setup_bq_sandbox.sh
 
 test:
 	uv run pytest -q
