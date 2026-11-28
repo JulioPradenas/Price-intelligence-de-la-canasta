@@ -20,3 +20,11 @@ def test_sandbox_script_fails_without_gcp_project():
 def test_sandbox_script_uses_expiration_below_sandbox_limit():
     # El sandbox borra tablas a los 60 días; la expiración explícita debe ser menor.
     assert "55 * 24 * 3600" in SCRIPT.read_text()
+
+
+def test_sandbox_script_avoids_commands_denied_by_project_policy():
+    # .claude/settings.json prohíbe gcloud billing y gcloud services enable; el script no debe saltarse esa política.
+    text = SCRIPT.read_text()
+
+    assert "gcloud billing" not in text
+    assert "gcloud services enable" not in text

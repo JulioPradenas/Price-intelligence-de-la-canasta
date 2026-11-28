@@ -29,6 +29,8 @@ Supuestos (ajustables): 12 semanas a 10 h/sem según la estimación de Notion. L
 | Hugging Face Spaces | Solo Static | Docker y Gradio requieren PRO (USD 9/mes); descartado |
 | Cloud Run / Vertex AI | No | Requieren cuenta de facturación; descartados |
 
+Sin Cloud Storage (GCS), streaming inserts, alertas de presupuesto ni ninguna API que exija facturación. Los datos crudos viven en disco local (`data/raw/`, `data/warehouse/`). A BigQuery solo se sube con load jobs desde archivos locales (parquet). El script `scripts/setup_bq_sandbox.sh` no llama a `gcloud billing` ni a `gcloud services enable`, que están prohibidos en `.claude/settings.json`.
+
 Consecuencias de diseño:
 
 - dbt solo usa materializaciones `table` y `view`.
@@ -77,8 +79,8 @@ Fuera de alcance explícito: elasticidad (ODEPA no trae unidades vendidas) y com
 
 - [x] Repo local con `uv`, Python 3.12 y estructura del proyecto (hecho el 27-nov, commit `43547e9`)
 - [ ] Repo `price-intelligence-canasta` en GitHub (lo necesita Render para desplegar)
-- [ ] Proyecto GCP nuevo **sin cuenta de facturación** con la API de BigQuery habilitada (modo sandbox)
-- [ ] `gcloud auth application-default login` (sin service account; el sandbox usa tu login)
+- [x] Proyecto GCP **`canasta-516112`**, sin facturación, API de BigQuery habilitada (sandbox). Dataset `gold` creado el 28-nov (US, expiración 55 días)
+- [x] Login de gcloud (sin service account; el sandbox usa tu login)
 - [ ] Cuenta de Render con login de GitHub, **sin método de pago**
 - [ ] API key de Google AI Studio
 - [ ] `.env` (gitignored) con `WAREHOUSE_PATH`, `GCP_PROJECT`, `GEMINI_API_KEY`
