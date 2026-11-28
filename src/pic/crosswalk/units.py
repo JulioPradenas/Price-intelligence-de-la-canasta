@@ -1,12 +1,14 @@
 import re
 from dataclasses import dataclass
 
-KG, UNIT = "kg", "unidad"
+KG, UNIT, LITER = "kg", "unidad", "litro"
 
 _NUMBER = r"\d+(?:,\d+)?"
 _KG_PRICE = re.compile(r"^\$/(?:kilo|kg)\b", re.IGNORECASE)
-_RANGE = re.compile(rf"({_NUMBER}) a ({_NUMBER}) (kilos?|gramos)", re.IGNORECASE)
-_WEIGHT = re.compile(rf"({_NUMBER}) (kilos?|gramos)\b", re.IGNORECASE)
+_RANGE = re.compile(rf"({_NUMBER}) a ({_NUMBER}) (kilos?|gramos|grs?)", re.IGNORECASE)
+_WEIGHT = re.compile(rf"({_NUMBER}) (kilos?|gramos|grs?|kgs?)\b", re.IGNORECASE)
+_VOLUME = re.compile(rf"({_NUMBER}) (litros?|ml|cc)\b", re.IGNORECASE)
+_LITER_PRICE = re.compile(r"^\$/litro\b", re.IGNORECASE)
 _COUNT = re.compile(rf"^\$/[a-záéíóúñ ]+? ({_NUMBER}) unidades\b", re.IGNORECASE)
 _CANASTILLOS = re.compile(rf"({_NUMBER}) canastillos ({_NUMBER}) gramos", re.IGNORECASE)
 _SUFFIX = re.compile(r"\s*\(volumen en unidades\)|\s+en rama")
@@ -21,7 +23,7 @@ _PER_PACK = {
 
 @dataclass(frozen=True)
 class UnitFactor:
-    """`factor` unidades base (kg o unidades) por unidad de precio. precio_base = precio / factor."""
+    """`factor` unidades base (kg, unidades o litros) por unidad de precio. precio_base = precio / factor."""
 
     base: str | None
     factor: float | None
@@ -40,7 +42,7 @@ def _num(text: str) -> float:
 
 
 def _to_kg(value: float, unit: str) -> float:
-    return value / 1000 if unit.lower().startswith("gramo") else value
+    return value / 1000 if unit.lower().startswith("gr") else value
 
 
 def parse_unit(text: str) -> UnitFactor:
@@ -64,13 +66,17 @@ def parse_unit(text: str) -> UnitFactor:
         return UnitFactor(KG, (low + high) / 2, exact=False)
     if match := _WEIGHT.search(unit):
         return UnitFactor(KG, _to_kg(_num(match[1]), match[2]))
+    if _LITER_PRICE.match(unit):
+        return UnitFactor(LITER, 1.0)
+    if match := _VOLUME.search(unit):
+        return UnitFactor(LITER, _num(match[1]) / 1000 if match[2].lower() in ("ml", "cc") else _num(match[1]))
     if match := _COUNT.match(unit):
         return UnitFactor(UNIT, _num(match[1]))
     return UNKNOWN
 
 
 def to_base_price(price: float, unit: str) -> tuple[float, str] | None:
-    """Precio por kg o por unidad, o None si la unidad no se puede normalizar."""
+    """Precio por kg, unidad o litro, o None si la unidad no se puede normalizar."""
     parsed = parse_unit(unit)
     if not parsed.convertible:
         return None

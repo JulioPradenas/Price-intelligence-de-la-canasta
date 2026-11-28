@@ -1,6 +1,6 @@
 import pytest
 
-from pic.crosswalk.units import KG, UNIT, UnitFactor, parse_unit, to_base_price
+from pic.crosswalk.units import KG, LITER, UNIT, UnitFactor, parse_unit, to_base_price
 
 
 @pytest.mark.parametrize(
@@ -61,3 +61,46 @@ def test_to_base_price_divides_by_factor():
 
 def test_to_base_price_returns_none_when_not_convertible():
     assert to_base_price(1200, "$/atado") is None
+
+
+# Las 21 unidades distintas del consumidor (bronze.odepa_consumidor, 2008-2026) y su base esperada.
+CONSUMER_UNITS = {
+    "$/kilo": (KG, 1),
+    "$/unidad": (UNIT, 1),
+    "$/envase 1 kilo": (KG, 1),
+    "$/bandeja 12 unidades": (UNIT, 12),
+    "$/Caja de 1 Litro": (LITER, 1),
+    "$/bolsa 800 grs": (KG, 0.8),
+    "$/litro": (LITER, 1),
+    "$/bandeja 30 unidades": (UNIT, 30),
+    "$/pan de 250 gramos": (KG, 0.25),
+    "$/envase 400 gramos": (KG, 0.4),
+    "$/pote 500 gramos": (KG, 0.5),
+    "$/envase 125 gramos": (KG, 0.125),
+    "$/kilo (en envase de 1 kilo)": (KG, 1),
+    "$/caja 180 unidades": (UNIT, 180),
+    "$/botella 900 ml": (LITER, 0.9),
+    "$/bandeja 20 unidades": (UNIT, 20),
+    "$/kilo (en saco de 5 kilos)": (KG, 1),
+    "$/kilo (en saco de 25 kilos)": (KG, 1),
+    "$/bolsa 1 kilo": (KG, 1),
+    "$/kilo (en saco de 50 kilos)": (KG, 1),
+    "$/caja 100 unidades": (UNIT, 100),
+}
+
+
+@pytest.mark.parametrize(("text", "expected"), CONSUMER_UNITS.items())
+def test_every_consumer_unit_is_normalized(text, expected):
+    parsed = parse_unit(text)
+
+    assert parsed.base == expected[0]
+    assert parsed.factor == pytest.approx(expected[1])
+    assert parsed.exact is True
+
+
+def test_non_breaking_space_and_case_do_not_matter():
+    assert parse_unit("$/Caja\xa0de 1 LITRO") == UnitFactor(LITER, 1.0)
+
+
+def test_milliliters_become_liters():
+    assert to_base_price(1800, "$/botella 900 ml") == (2000, LITER)
