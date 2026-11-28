@@ -1,4 +1,4 @@
-.PHONY: setup bq-sandbox test lint dagster dbt-seed dbt-test
+.PHONY: setup bq-sandbox test lint dagster dbt-seed dbt-test dbt-build
 
 DBT = uv run dbt $(1) --project-dir dbt/pic_dbt --profiles-dir dbt/pic_dbt
 
@@ -7,6 +7,9 @@ dbt-seed:
 
 dbt-test:
 	$(call DBT,test)
+
+dbt-build:
+	$(call DBT,build)
 
 setup:
 	uv sync

@@ -9,7 +9,11 @@ models:
       - name: region_id
         tests: [not_null]
       - name: tipo_punto
-        tests: [not_null]
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [Carnicería, Feria libre, Mercado Mayorista, Mercado Minorista, Panadería, Supermercado, Supermercado en Línea]
       - name: producto
         tests: [not_null]
       - name: precio_promedio

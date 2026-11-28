@@ -51,9 +51,7 @@ def test_ranges_and_composites_use_midpoint_and_are_not_exact(text, factor):
     assert parsed.exact is False
 
 
-@pytest.mark.parametrize(
-    "text", ["$/atado", "$/paquete", "$/docena de atados", "$/caja 36 atados", "$/media docena de atados", ""]
-)
+@pytest.mark.parametrize("text", ["$/atado", "$/paquete", "$/docena de atados", "$/caja 36 atados", "$/media docena de atados", ""])
 def test_units_without_a_declared_quantity_are_not_converted(text):
     assert parse_unit(text).convertible is False
 

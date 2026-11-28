@@ -36,6 +36,19 @@ seeds:
         semanas_validadas: bigint
         ratio_p50: double
         nota: varchar
+    feriados_chile:
+      +column_types:
+        fecha: date
+        nombre: varchar
+        es_dia_semana: boolean
+    unidades:
+      +column_types:
+        unidad: varchar
+        unidad_base: varchar
+        factor_a_base: double
+        factor_exacto: boolean
+        en_consumidor: boolean
+        en_mayorista: boolean
     mapa_odepa_ipc:
       +column_types:
         codigo_producto_ipc: varchar
