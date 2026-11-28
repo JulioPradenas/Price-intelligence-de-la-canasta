@@ -15,7 +15,7 @@ make dagster        # UI en http://localhost:3000
 
 # Opcional, para publicar gold: proyecto GCP sin facturación en GCP_PROJECT
 gcloud auth application-default login
-make bq-sandbox     # dataset gold con expiración de 55 días (se niega a correr si el proyecto tiene facturación)
+make bq-sandbox     # dataset gold con expiración de 55 días (proyecto canasta-516112, sin facturación)
 ```
 
 ## Estado
