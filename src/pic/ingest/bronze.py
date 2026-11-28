@@ -5,6 +5,7 @@ import duckdb
 
 BRONZE_SCHEMA = "bronze"
 CONSUMIDOR_TABLE = f"{BRONZE_SCHEMA}.odepa_consumidor"
+MAYORISTA_TABLE = f"{BRONZE_SCHEMA}.odepa_mayorista"
 
 
 def _quote(identifier: str) -> str:

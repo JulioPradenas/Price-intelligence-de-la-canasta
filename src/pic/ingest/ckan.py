@@ -64,10 +64,16 @@ def list_year_resources(package: dict) -> list[Resource]:
     return sorted(resources, key=lambda r: r.year)
 
 
-def download_resource(resource: Resource, dest_dir: Path, session: requests.Session | None = None, timeout: int = 300) -> Download:
+def download_resource(
+    resource: Resource,
+    dest_dir: Path,
+    session: requests.Session | None = None,
+    timeout: int = 300,
+    prefix: str = "odepa_consumidor",
+) -> Download:
     http = session or requests
     dest_dir.mkdir(parents=True, exist_ok=True)
-    final = dest_dir / f"odepa_consumidor_{resource.year}.csv"
+    final = dest_dir / f"{prefix}_{resource.year}.csv"
     partial = final.with_name(final.name + ".part")
     digest = hashlib.sha256()
     total = 0

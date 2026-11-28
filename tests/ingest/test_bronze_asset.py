@@ -2,7 +2,7 @@ import duckdb
 import pytest
 from dagster import materialize
 
-from pic.orchestration.assets.bronze import YEARS, odepa_consumidor
+from pic.orchestration.assets.bronze import YEARS, odepa_consumidor, odepa_mayorista
 from pic.orchestration.resources import OdepaCkanResource, WarehouseResource
 
 
@@ -49,6 +49,20 @@ def test_rematerializing_a_year_does_not_duplicate_rows(resources):
     materialize([odepa_consumidor], partition_key="2026", resources=res)
 
     assert _counts(db_path) == {2025: 2, 2026: 2}
+
+
+def test_mayorista_asset_loads_its_own_table_and_raw_file(resources, tmp_path):
+    res, db_path = resources
+
+    result = materialize([odepa_mayorista], partition_key="2026", resources=res)
+
+    assert result.success
+    con = duckdb.connect(str(db_path), read_only=True)
+    try:
+        assert con.execute("SELECT count(*) FROM bronze.odepa_mayorista WHERE _source_year = 2026").fetchone()[0] == 2
+    finally:
+        con.close()
+    assert (tmp_path / "raw" / "odepa_mayorista_2026.csv").exists()
 
 
 def test_year_not_published_by_odepa_fails_the_run(resources):

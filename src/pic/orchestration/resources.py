@@ -1,3 +1,4 @@
+import time
 from pathlib import Path
 
 import duckdb
@@ -5,16 +6,27 @@ from dagster import ConfigurableResource
 
 from pic.ingest.ckan import CKAN_BASE
 
+LOCK_RETRY_SECONDS = 120
+
 
 class WarehouseResource(ConfigurableResource):
     path: str = "data/warehouse/pic.duckdb"
 
     def connect(self) -> duckdb.DuckDBPyConnection:
+        """Abre el warehouse; si otro proceso tiene el lock de escritura (DuckDB admite un solo escritor), reintenta."""
         Path(self.path).parent.mkdir(parents=True, exist_ok=True)
-        return duckdb.connect(self.path)
+        deadline = time.monotonic() + LOCK_RETRY_SECONDS
+        while True:
+            try:
+                return duckdb.connect(self.path)
+            except duckdb.IOException:
+                if time.monotonic() > deadline:
+                    raise
+                time.sleep(1)
 
 
 class OdepaCkanResource(ConfigurableResource):
     base_url: str = CKAN_BASE
     raw_dir: str = "data/raw"
     package_id: str = "precios-consumidor"
+    mayorista_package_id: str = "precios-mayoristas-de-frutas-y-hortalizas"
