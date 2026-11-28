@@ -22,3 +22,28 @@ Las frutas son las más afectadas por el criterio: 135 de 5.477 series (la fruta
 Por unidad base: 1.213 en kg, 323 en unidades y 40 en litros.
 
 El test `fct_precio_semanal_universo_1576` falla si el universo deja de coincidir con el del ADR 001.
+
+## Índice de canasta (Fase 5, día 2)
+
+`gold.fct_indice_canasta`: base 2023 = 100, nacional y Región Metropolitana, semanal desde 2014-07-21.
+Índice = Σ w_i · (precio de la serie / promedio 2023 de la serie), con w_i el ponderador IPC base 2023 del producto, renormalizado a 1 entre los productos con dato esa semana.
+Se usan las series elegibles al por menor mapeadas a un producto IPC con al menos 26 semanas en 2023.
+
+| Medida | Valor |
+|---|---|
+| Productos IPC con serie por semana | 16 a 19 de los 36 mapeados |
+| Peso de la división de alimentos cubierto | 41 a 44 % |
+| Promedio anual del índice nacional | 2014: 58,1; 2019: 62,9; 2022: 90,9; 2023: 100,0; 2025: 110,3; 2026: 113,1 |
+
+El test `fct_indice_canasta_suma_contribuciones` verifica que Σ contribuciones = índice (tolerancia 1e-6) y que los pesos suman 1 en cada semana y ámbito.
+
+**Correlación con el IPC** (`scripts/corr_indice_ipc.py`). mindicador solo entrega el IPC **general** (no el subíndice de alimentos) y termina en diciembre de 2025, así que la comparación es con el IPC general, 126 meses:
+
+| Frecuencia | Correlación |
+|---|---|
+| Variación mensual | 0,58 |
+| Variación interanual | 0,92 |
+| Variación mensual desde 2022 | 0,61 |
+| Variación interanual desde 2022 | 0,98 |
+
+El índice sube más que el IPC general (interanual medio 6,5 % frente a 4,6 %), lo esperable para una canasta solo de alimentos en un período de alza de precios de alimentos. Para comparar con el IPC de alimentos hay que cargar el subíndice del INE, que no está en bronze.

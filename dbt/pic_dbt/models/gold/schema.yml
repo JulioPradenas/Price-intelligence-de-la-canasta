@@ -13,3 +13,17 @@ models:
         tests: [not_null]
       - name: es_elegible
         tests: [not_null]
+
+  - name: fct_indice_canasta
+    description: >
+      Índice de canasta de alimentos base 2023 = 100, nacional y Región Metropolitana, como suma de contribuciones w_i * precio relativo por producto IPC.
+    columns:
+      - name: ambito
+        tests:
+          - accepted_values:
+              arguments:
+                values: [nacional, rm]
+      - name: indice
+        tests: [not_null]
+      - name: contribucion
+        tests: [not_null]
