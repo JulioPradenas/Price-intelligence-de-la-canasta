@@ -10,7 +10,7 @@ La transmisión mayorista a retail (Fase 9) y el índice de canasta necesitan am
 ## Decisión
 
 1. **Ámbito.** Solo frutas y hortalizas con el mismo nombre base en ambos lados (sin tildes ni mayúsculas), calidad `Primera`, desde 2014-07-21 (ADR 001). Hay 46 productos en común, 12 solo en el consumidor (aceitunas) y 37 solo en el mayorista.
-2. **Factor desde el texto de la unidad, sin supuestos de peso.** `pic.crosswalk.units.parse_unit` convierte lo que la unidad declara: `$/caja 20 kilos` es 20 kg, `$/cien` es 100 unidades, `$/botella 900 ml` es 0,9 litros. Si el texto no trae cantidad (`$/atado`, `$/paquete`, `$/docena de atados`, `$/caja 36 atados`) no se convierte. Las matas (plantas) cuentan como unidades: `$/docena de matas` son 12 y el par no entra al seed.
+2. **Factor desde el texto de la unidad, sin supuestos de peso.** `pic.crosswalk.units.parse_unit` convierte lo que la unidad declara: `$/caja 20 kilos` es 20 kg, `$/cien` es 100 unidades, `$/botella 900 ml` es 0,9 litros. Si el texto no trae cantidad (`$/atado`, `$/paquete`, `$/docena de atados`, `$/caja 36 atados`) no se convierte y el par no entra al seed. Las matas (plantas) cuentan como unidades: `$/docena de matas` son 12.
    Esto descarta pares que necesitarían un peso por unidad inventado. A cambio, productos como acelga, perejil o cilantro quedan fuera del cruce.
 3. **Misma unidad base en ambos lados.** Un consumidor en `$/kilo` solo se cruza con unidades mayoristas en kilos, y uno en `$/unidad` solo con unidades en unidades. No se convierte entre kilos y unidades.
 4. **Unidades relevantes.** Se conservan las unidades mayoristas con al menos 2 % de las filas del producto.

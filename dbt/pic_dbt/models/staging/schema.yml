@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: stg_odepa_consumidor
+    description: Precios semanales al consumidor con tipos, nombres normalizados, semana ISO y precio en unidad base (kg, unidad o litro).
+    columns:
+      - name: semana_inicio
+        tests: [not_null]
+      - name: region_id
+        tests: [not_null]
+      - name: tipo_punto
+        tests: [not_null]
+      - name: producto
+        tests: [not_null]
+      - name: precio_promedio
+        tests: [not_null]

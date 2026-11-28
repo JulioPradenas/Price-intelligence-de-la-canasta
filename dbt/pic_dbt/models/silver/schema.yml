@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: int_precio_semanal
+    description: Serie semanal por región, tipo de punto, producto y unidad (promedio de sectores).
+    columns:
+      - name: semana_inicio
+        tests: [not_null]
+      - name: precio_promedio
+        tests: [not_null]
