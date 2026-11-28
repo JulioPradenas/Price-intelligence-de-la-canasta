@@ -26,3 +26,23 @@ seeds:
                 field: codigo_producto
               config:
                 where: "codigo_producto_ipc is not null and codigo_producto_ipc <> ''"
+
+  - name: cruce_productos
+    description: >
+      Cruce de frutas y hortalizas entre el consumidor y el mayorista de ODEPA, con el factor para llevar el precio mayorista a la misma unidad base
+      (kg o unidad) que el consumidor: precio_base = precio_mayorista / factor_a_base. El factor sale solo del texto de la unidad; no se asumen pesos.
+    columns:
+      - name: producto_consumidor
+        tests: [not_null]
+      - name: unidad_base
+        tests:
+          - accepted_values:
+              arguments:
+                values: [kg, unidad]
+      - name: factor_a_base
+        tests: [not_null]
+      - name: confianza
+        tests:
+          - accepted_values:
+              arguments:
+                values: [alta, media, baja]

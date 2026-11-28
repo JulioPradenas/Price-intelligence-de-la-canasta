@@ -1,0 +1,187 @@
+producto_consumidor,unidad_consumidor,producto_mayorista,variedad,calidad,unidad_mayorista,unidad_base,factor_a_base,fuente_factor,confianza,filas_mayorista,participacion_mayorista
+Alcachofa,$/unidad,Alcachofa,*,Primera,$/caja 30 unidades,unidad,30.0,texto de la unidad ODEPA,alta,4034,0.3264
+Alcachofa,$/unidad,Alcachofa,*,Primera,$/caja 40 unidades,unidad,40.0,texto de la unidad ODEPA,alta,3511,0.2841
+Alcachofa,$/unidad,Alcachofa,*,Primera,$/caja 50 unidades,unidad,50.0,texto de la unidad ODEPA,alta,2485,0.2011
+Alcachofa,$/unidad,Alcachofa,*,Primera,$/unidad,unidad,1.0,texto de la unidad ODEPA,alta,1489,0.1205
+Alcachofa,$/unidad,Alcachofa,*,Primera,$/caja 100 unidades,unidad,100.0,texto de la unidad ODEPA,alta,657,0.0532
+Apio,$/unidad,Apio,*,Primera,$/caja 8 unidades,unidad,8.0,texto de la unidad ODEPA,alta,560,0.0286
+Arveja Verde,$/kilo,Arveja Verde,*,Primera,$/saco 25 kilos,kg,25.0,texto de la unidad ODEPA,alta,2497,0.3377
+Arveja Verde,$/kilo,Arveja Verde,*,Primera,$/malla 25 kilos,kg,25.0,texto de la unidad ODEPA,alta,2493,0.3371
+Arveja Verde,$/kilo,Arveja Verde,*,Primera,$/saco 30 kilos,kg,30.0,texto de la unidad ODEPA,alta,1857,0.2511
+Arveja Verde,$/kilo,Arveja Verde,*,Primera,$/malla 30 kilos,kg,30.0,texto de la unidad ODEPA,alta,441,0.0596
+Arándano (blue),$/kilo,Arándano (blue),*,Primera,$/bandeja 2 kilos,kg,2.0,texto de la unidad ODEPA,alta,5497,0.7804
+Arándano (blue),$/kilo,Arándano (blue),*,Primera,$/bandeja 12 canastillos 125 gramos,kg,1.5,punto medio del rango del texto de la unidad ODEPA,media,760,0.1079
+Arándano (blue),$/kilo,Arándano (blue),*,Primera,$/kilo,kg,1.0,texto de la unidad ODEPA,alta,427,0.0606
+Arándano (blue),$/kilo,Arándano (blue),*,Primera,$/envase 1 kilo,kg,1.0,texto de la unidad ODEPA,alta,164,0.0233
+Brócoli,$/unidad,Brócoli,*,Primera,$/unidad,unidad,1.0,texto de la unidad ODEPA,alta,24625,0.9998
+Cereza,$/kilo,Cereza,*,Primera,$/bandeja 10 kilos,kg,10.0,texto de la unidad ODEPA,alta,6351,0.534
+Cereza,$/kilo,Cereza,*,Primera,$/kilo (en caja de 15 kilos),kg,1.0,texto de la unidad ODEPA,alta,1130,0.095
+Cereza,$/kilo,Cereza,*,Primera,$/caja 10 kilos,kg,10.0,texto de la unidad ODEPA,alta,1113,0.0936
+Cereza,$/kilo,Cereza,*,Primera,$/caja 15 kilos,kg,15.0,texto de la unidad ODEPA,alta,1066,0.0896
+Cereza,$/kilo,Cereza,*,Primera,$/bandeja 5 kilos,kg,5.0,texto de la unidad ODEPA,alta,458,0.0385
+Cereza,$/kilo,Cereza,*,Primera,$/caja 18 kilos,kg,18.0,texto de la unidad ODEPA,alta,372,0.0313
+Cereza,$/kilo,Cereza,*,Primera,$/caja 8 kilos,kg,8.0,texto de la unidad ODEPA,alta,270,0.0227
+Chirimoya,$/kilo,Chirimoya,*,Primera,$/bandeja 10 kilos,kg,10.0,texto de la unidad ODEPA,alta,2907,0.504
+Chirimoya,$/kilo,Chirimoya,*,Primera,$/kilo (en caja de 15 kilos),kg,1.0,texto de la unidad ODEPA,alta,1657,0.2873
+Chirimoya,$/kilo,Chirimoya,*,Primera,$/bandeja 8 kilos,kg,8.0,texto de la unidad ODEPA,alta,774,0.1342
+Chirimoya,$/kilo,Chirimoya,*,Primera,$/caja 10 kilos,kg,10.0,texto de la unidad ODEPA,alta,251,0.0435
+Choclo,$/unidad,Choclo,*,Primera,$/unidad,unidad,1.0,texto de la unidad ODEPA,alta,16320,0.6256
+Choclo,$/unidad,Choclo,*,Primera,$/malla 70 unidades,unidad,70.0,texto de la unidad ODEPA,alta,6369,0.2442
+Choclo,$/unidad,Choclo,*,Primera,$/malla 60 unidades,unidad,60.0,texto de la unidad ODEPA,alta,1308,0.0501
+Choclo,$/unidad,Choclo,*,Primera,$/saco 50 unidades,unidad,50.0,texto de la unidad ODEPA,alta,896,0.0343
+Choclo,$/unidad,Choclo,*,Primera,$/malla 50 unidades,unidad,50.0,texto de la unidad ODEPA,alta,797,0.0306
+Ciruela,$/kilo,Ciruela,*,Primera,$/bandeja 18 kilos granel,kg,18.0,texto de la unidad ODEPA,alta,2089,0.2575
+Ciruela,$/kilo,Ciruela,*,Primera,$/bins (450 kilos),kg,450.0,texto de la unidad ODEPA,alta,1681,0.2072
+Ciruela,$/kilo,Ciruela,*,Primera,$/caja 15 kilos granel,kg,15.0,texto de la unidad ODEPA,alta,1096,0.1351
+Ciruela,$/kilo,Ciruela,*,Primera,$/caja 16 kilos granel,kg,16.0,texto de la unidad ODEPA,alta,975,0.1202
+Ciruela,$/kilo,Ciruela,*,Primera,$/caja 14 kilos granel,kg,14.0,texto de la unidad ODEPA,alta,791,0.0975
+Ciruela,$/kilo,Ciruela,*,Primera,$/caja 18 kilos granel,kg,18.0,texto de la unidad ODEPA,alta,772,0.0951
+Ciruela,$/kilo,Ciruela,*,Primera,$/caja 15 kilos empedrada,kg,15.0,texto de la unidad ODEPA,alta,441,0.0544
+Coliflor,$/unidad,Coliflor,*,Primera,$/unidad,unidad,1.0,texto de la unidad ODEPA,alta,23604,0.9997
+Damasco,$/kilo,Damasco,*,Primera,$/caja 18 kilos,kg,18.0,texto de la unidad ODEPA,alta,727,0.2482
+Damasco,$/kilo,Damasco,*,Primera,$/caja 15 kilos,kg,15.0,texto de la unidad ODEPA,alta,580,0.198
+Damasco,$/kilo,Damasco,*,Primera,$/bandeja 10 kilos,kg,10.0,texto de la unidad ODEPA,alta,350,0.1195
+Damasco,$/kilo,Damasco,*,Primera,$/caja 18 kilos granel,kg,18.0,texto de la unidad ODEPA,alta,299,0.1021
+Damasco,$/kilo,Damasco,*,Primera,$/caja 15 kilos granel,kg,15.0,texto de la unidad ODEPA,alta,210,0.0717
+Damasco,$/kilo,Damasco,*,Primera,$/caja 16 kilos,kg,16.0,texto de la unidad ODEPA,alta,180,0.0615
+Damasco,$/kilo,Damasco,*,Primera,$/caja 10 kilos,kg,10.0,texto de la unidad ODEPA,alta,166,0.0567
+Damasco,$/kilo,Damasco,*,Primera,$/bins (500 kilos),kg,500.0,texto de la unidad ODEPA,alta,147,0.0502
+Damasco,$/kilo,Damasco,*,Primera,$/caja 16 kilos granel,kg,16.0,texto de la unidad ODEPA,alta,106,0.0362
+Durazno,$/kilo,Durazno,*,Primera,$/caja 16 kilos empedrada,kg,16.0,texto de la unidad ODEPA,alta,5628,0.3447
+Durazno,$/kilo,Durazno,*,Primera,$/bins (400 kilos),kg,400.0,texto de la unidad ODEPA,alta,2912,0.1783
+Durazno,$/kilo,Durazno,*,Primera,$/caja 15 kilos empedrada,kg,15.0,texto de la unidad ODEPA,alta,2046,0.1253
+Durazno,$/kilo,Durazno,*,Primera,$/caja 18 kilos empedrada,kg,18.0,texto de la unidad ODEPA,alta,1319,0.0808
+Durazno,$/kilo,Durazno,*,Primera,$/bandeja 18 kilos granel,kg,18.0,texto de la unidad ODEPA,alta,821,0.0503
+Durazno,$/kilo,Durazno,*,Primera,$/caja 14 kilos empedrada,kg,14.0,texto de la unidad ODEPA,alta,618,0.0378
+Durazno,$/kilo,Durazno,*,Primera,$/caja 15 kilos granel,kg,15.0,texto de la unidad ODEPA,alta,432,0.0265
+Durazno,$/kilo,Durazno,*,Primera,$/caja 16 kilos granel,kg,16.0,texto de la unidad ODEPA,alta,402,0.0246
+Durazno,$/kilo,Durazno,*,Primera,$/bandeja 10 kilos granel,kg,10.0,texto de la unidad ODEPA,alta,386,0.0236
+Durazno,$/kilo,Durazno,*,Primera,$/bandeja 15 kilos granel,kg,15.0,texto de la unidad ODEPA,alta,373,0.0228
+Espinaca,$/kilo,Espinaca,*,Primera,$/cuna 10 kilos,kg,10.0,texto de la unidad ODEPA,alta,7726,0.5553
+Espinaca,$/kilo,Espinaca,*,Primera,$/docena de atados (3 kilos),kg,3.0,texto de la unidad ODEPA,alta,2917,0.2096
+Espinaca,$/kilo,Espinaca,*,Primera,$/atado 300 a 500 gramos,kg,0.4,punto medio del rango del texto de la unidad ODEPA,media,1446,0.1039
+Espinaca,$/kilo,Espinaca,*,Primera,$/docena de 3 kilos,kg,3.0,texto de la unidad ODEPA,alta,546,0.0392
+Espárragos,$/kilo,Espárragos,*,Primera,$/kilo,kg,1.0,texto de la unidad ODEPA,alta,2591,0.8426
+Espárragos,$/kilo,Espárragos,*,Primera,$/bandeja 10 kilos,kg,10.0,texto de la unidad ODEPA,alta,333,0.1083
+Espárragos,$/kilo,Espárragos,*,Primera,$/caja 10 kilos,kg,10.0,texto de la unidad ODEPA,alta,118,0.0384
+Frambuesa,$/kilo,Frambuesa,*,Primera,$/bandeja 2 kilos,kg,2.0,texto de la unidad ODEPA,alta,1899,0.9026
+Frambuesa,$/kilo,Frambuesa,*,Primera,$/envase 1 kilo,kg,1.0,texto de la unidad ODEPA,alta,132,0.0627
+Frambuesa,$/kilo,Frambuesa,*,Primera,$/bandeja 12 canastillos 125 gramos,kg,1.5,punto medio del rango del texto de la unidad ODEPA,media,55,0.0261
+Frutilla,$/kilo,Frutilla,*,Primera,$/bandeja 7 kilos,kg,7.0,texto de la unidad ODEPA,alta,13781,0.8163
+Frutilla,$/kilo,Frutilla,*,Primera,$/caja 7 kilos,kg,7.0,texto de la unidad ODEPA,alta,2411,0.1428
+Frutilla,$/kilo,Frutilla,*,Primera,$/bandeja 3 kilos,kg,3.0,texto de la unidad ODEPA,alta,356,0.0211
+Haba,$/kilo,Haba,*,Primera,$/saco 25 kilos,kg,25.0,texto de la unidad ODEPA,alta,7002,0.6677
+Haba,$/kilo,Haba,*,Primera,$/saco 30 kilos,kg,30.0,texto de la unidad ODEPA,alta,3057,0.2915
+Kiwi,$/kilo,Kiwi,*,Primera,$/bins (450 kilos),kg,450.0,texto de la unidad ODEPA,alta,3424,0.2397
+Kiwi,$/kilo,Kiwi,*,Primera,$/caja 15 kilos,kg,15.0,texto de la unidad ODEPA,alta,2969,0.2078
+Kiwi,$/kilo,Kiwi,*,Primera,$/bandeja 10 kilos,kg,10.0,texto de la unidad ODEPA,alta,2868,0.2008
+Kiwi,$/kilo,Kiwi,*,Primera,$/bandeja 18 kilos,kg,18.0,texto de la unidad ODEPA,alta,1910,0.1337
+Kiwi,$/kilo,Kiwi,*,Primera,$/caja 15 kilos granel,kg,15.0,texto de la unidad ODEPA,alta,908,0.0636
+Kiwi,$/kilo,Kiwi,*,Primera,$/caja 18 kilos,kg,18.0,texto de la unidad ODEPA,alta,842,0.0589
+Kiwi,$/kilo,Kiwi,*,Primera,$/caja 18 kilos granel,kg,18.0,texto de la unidad ODEPA,alta,509,0.0356
+Kiwi,$/kilo,Kiwi,*,Primera,$/caja 10 kilos,kg,10.0,texto de la unidad ODEPA,alta,335,0.0234
+Kiwi,$/kilo,Kiwi,*,Primera,$/caja 16 kilos,kg,16.0,texto de la unidad ODEPA,alta,298,0.0209
+Lechuga,$/unidad,Lechuga,*,Primera,$/caja 15 unidades,unidad,15.0,texto de la unidad ODEPA,alta,43910,0.4929
+Lechuga,$/unidad,Lechuga,*,Primera,$/caja 10 unidades,unidad,10.0,texto de la unidad ODEPA,alta,18501,0.2077
+Lechuga,$/unidad,Lechuga,*,Primera,$/caja 20 unidades,unidad,20.0,texto de la unidad ODEPA,alta,9557,0.1073
+Lechuga,$/unidad,Lechuga,*,Primera,$/caja 18 unidades,unidad,18.0,texto de la unidad ODEPA,alta,8269,0.0928
+Lechuga,$/unidad,Lechuga,*,Primera,$/caja 12 unidades,unidad,12.0,texto de la unidad ODEPA,alta,7380,0.0828
+Mandarina,$/kilo,Mandarina,*,Primera,$/bandeja 10 kilos,kg,10.0,texto de la unidad ODEPA,alta,7314,0.3772
+Mandarina,$/kilo,Mandarina,*,Primera,$/bins (450 kilos),kg,450.0,texto de la unidad ODEPA,alta,3797,0.1958
+Mandarina,$/kilo,Mandarina,*,Primera,$/bandeja 18 kilos,kg,18.0,texto de la unidad ODEPA,alta,2526,0.1303
+Mandarina,$/kilo,Mandarina,*,Primera,$/caja 10 kilos,kg,10.0,texto de la unidad ODEPA,alta,1797,0.0927
+Mandarina,$/kilo,Mandarina,*,Primera,$/caja 15 kilos,kg,15.0,texto de la unidad ODEPA,alta,918,0.0473
+Mandarina,$/kilo,Mandarina,*,Primera,$/caja 18 kilos,kg,18.0,texto de la unidad ODEPA,alta,826,0.0426
+Mandarina,$/kilo,Mandarina,*,Primera,$/caja 12 kilos,kg,12.0,texto de la unidad ODEPA,alta,518,0.0267
+Mandarina,$/kilo,Mandarina,*,Primera,$/caja 12 kilos granel,kg,12.0,texto de la unidad ODEPA,alta,477,0.0246
+Mango,$/kilo,Mango,*,Primera,$/bandeja 4 kilos,kg,4.0,texto de la unidad ODEPA,alta,16255,0.9935
+Manzana,$/kilo,Manzana,*,Primera,$/bins (400 kilos),kg,400.0,texto de la unidad ODEPA,alta,26775,0.3869
+Manzana,$/kilo,Manzana,*,Primera,$/caja 16 kilos empedrada,kg,16.0,texto de la unidad ODEPA,alta,16541,0.239
+Manzana,$/kilo,Manzana,*,Primera,$/bandeja 15 kilos granel,kg,15.0,texto de la unidad ODEPA,alta,11361,0.1642
+Manzana,$/kilo,Manzana,*,Primera,$/caja 15 kilos empedrada,kg,15.0,texto de la unidad ODEPA,alta,6529,0.0943
+Manzana,$/kilo,Manzana,*,Primera,$/caja 18 kilos granel,kg,18.0,texto de la unidad ODEPA,alta,2363,0.0341
+Manzana,$/kilo,Manzana,*,Primera,$/caja 17 kilos empedrada,kg,17.0,texto de la unidad ODEPA,alta,2089,0.0302
+Manzana,$/kilo,Manzana,*,Primera,$/caja 15 kilos granel,kg,15.0,texto de la unidad ODEPA,alta,1600,0.0231
+Maracuyá,$/kilo,Maracuyá,*,Primera,$/caja 20 kilos,kg,20.0,texto de la unidad ODEPA,alta,515,0.4661
+Maracuyá,$/kilo,Maracuyá,*,Primera,$/caja 18 kilos,kg,18.0,texto de la unidad ODEPA,alta,442,0.4
+Maracuyá,$/kilo,Maracuyá,*,Primera,$/kilo,kg,1.0,texto de la unidad ODEPA,alta,148,0.1339
+Melón,$/unidad,Melón,*,Primera,$/unidad,unidad,1.0,texto de la unidad ODEPA,alta,9192,0.9359
+Melón,$/unidad,Melón,*,Primera,$/caja 18 unidades,unidad,18.0,texto de la unidad ODEPA,alta,249,0.0254
+Naranja,$/kilo,Naranja,*,Primera,$/bins (400 kilos),kg,400.0,texto de la unidad ODEPA,alta,16506,0.3976
+Naranja,$/kilo,Naranja,*,Primera,$/bandeja 15 kilos granel,kg,15.0,texto de la unidad ODEPA,alta,6292,0.1516
+Naranja,$/kilo,Naranja,*,Primera,$/caja 15 kilos granel,kg,15.0,texto de la unidad ODEPA,alta,4216,0.1016
+Naranja,$/kilo,Naranja,*,Primera,$/malla 18 kilos,kg,18.0,texto de la unidad ODEPA,alta,3526,0.0849
+Naranja,$/kilo,Naranja,*,Primera,$/malla 13 kilos,kg,13.0,texto de la unidad ODEPA,alta,3300,0.0795
+Naranja,$/kilo,Naranja,*,Primera,$/caja 15 kilos empedrada,kg,15.0,texto de la unidad ODEPA,alta,3192,0.0769
+Naranja,$/kilo,Naranja,*,Primera,$/caja 18 kilos granel,kg,18.0,texto de la unidad ODEPA,alta,1471,0.0354
+Naranja,$/kilo,Naranja,*,Primera,$/caja 15 kilos,kg,15.0,texto de la unidad ODEPA,alta,888,0.0214
+Nectarín,$/kilo,Nectarín,*,Primera,$/caja 16 kilos empedrada,kg,16.0,texto de la unidad ODEPA,alta,6461,0.3291
+Nectarín,$/kilo,Nectarín,*,Primera,$/bins (420 kilos),kg,420.0,texto de la unidad ODEPA,alta,4293,0.2187
+Nectarín,$/kilo,Nectarín,*,Primera,$/bandeja 18 kilos granel,kg,18.0,texto de la unidad ODEPA,alta,2166,0.1103
+Nectarín,$/kilo,Nectarín,*,Primera,$/caja 15 kilos empedrada,kg,15.0,texto de la unidad ODEPA,alta,1904,0.097
+Nectarín,$/kilo,Nectarín,*,Primera,$/caja 18 kilos empedrada,kg,18.0,texto de la unidad ODEPA,alta,950,0.0484
+Nectarín,$/kilo,Nectarín,*,Primera,$/caja 14 kilos empedrada,kg,14.0,texto de la unidad ODEPA,alta,695,0.0354
+Nectarín,$/kilo,Nectarín,*,Primera,$/caja 18 kilos granel,kg,18.0,texto de la unidad ODEPA,alta,634,0.0323
+Nectarín,$/kilo,Nectarín,*,Primera,$/bandeja 15 kilos granel,kg,15.0,texto de la unidad ODEPA,alta,621,0.0316
+Nectarín,$/kilo,Nectarín,*,Primera,$/caja 15 kilos granel,kg,15.0,texto de la unidad ODEPA,alta,502,0.0256
+Palta,$/kilo,Palta,*,Primera,$/kilo (en caja de 17 kilos),kg,1.0,texto de la unidad ODEPA,alta,16234,0.4103
+Palta,$/kilo,Palta,*,Primera,$/kilo (en caja de 15 kilos),kg,1.0,texto de la unidad ODEPA,alta,12000,0.3033
+Palta,$/kilo,Palta,*,Primera,$/bandeja 10 kilos,kg,10.0,texto de la unidad ODEPA,alta,6367,0.1609
+Palta,$/kilo,Palta,*,Primera,$/kilo (en caja de 8 kilos ),kg,1.0,texto de la unidad ODEPA,alta,1557,0.0394
+Palta,$/kilo,Palta,*,Primera,$/kilo (en bandeja de 18 kilos),kg,1.0,texto de la unidad ODEPA,alta,1156,0.0292
+Palta,$/kilo,Palta,*,Primera,$/kilo (en bins de 450 kilos),kg,1.0,texto de la unidad ODEPA,alta,925,0.0234
+Papa,$/kilo,Papa,*,Primera,$/saco 25 kilos,kg,25.0,texto de la unidad ODEPA,alta,6,1.0
+Pepino ensalada,$/unidad,Pepino ensalada,*,Primera,$/caja 60 unidades,unidad,60.0,texto de la unidad ODEPA,alta,12829,0.4727
+Pepino ensalada,$/unidad,Pepino ensalada,*,Primera,$/caja 70 unidades,unidad,70.0,texto de la unidad ODEPA,alta,9503,0.3501
+Pepino ensalada,$/unidad,Pepino ensalada,*,Primera,$/caja 80 unidades,unidad,80.0,texto de la unidad ODEPA,alta,3423,0.1261
+Pepino ensalada,$/unidad,Pepino ensalada,*,Primera,$/caja 50 unidades,unidad,50.0,texto de la unidad ODEPA,alta,1332,0.0491
+Pera,$/kilo,Pera,*,Primera,$/bins (450 kilos),kg,450.0,texto de la unidad ODEPA,alta,7668,0.27
+Pera,$/kilo,Pera,*,Primera,$/bandeja 18 kilos granel,kg,18.0,texto de la unidad ODEPA,alta,6168,0.2172
+Pera,$/kilo,Pera,*,Primera,$/caja 18 kilos empedrada,kg,18.0,texto de la unidad ODEPA,alta,3852,0.1357
+Pera,$/kilo,Pera,*,Primera,$/caja 15 kilos empedrada,kg,15.0,texto de la unidad ODEPA,alta,2640,0.093
+Pera,$/kilo,Pera,*,Primera,$/caja 16 kilos empedrada,kg,16.0,texto de la unidad ODEPA,alta,2190,0.0771
+Pera,$/kilo,Pera,*,Primera,$/bins (430 kilos),kg,430.0,texto de la unidad ODEPA,alta,1435,0.0505
+Pera,$/kilo,Pera,*,Primera,$/caja 18 kilos granel,kg,18.0,texto de la unidad ODEPA,alta,1273,0.0448
+Pera,$/kilo,Pera,*,Primera,$/caja 17 kilos empedrada,kg,17.0,texto de la unidad ODEPA,alta,1035,0.0364
+Pera,$/kilo,Pera,*,Primera,$/caja 15 kilos granel,kg,15.0,texto de la unidad ODEPA,alta,972,0.0342
+Pera,$/kilo,Pera,*,Primera,$/bandeja 15 kilos granel,kg,15.0,texto de la unidad ODEPA,alta,586,0.0206
+Plátano,$/kilo,Plátano,*,Primera,$/caja 20 kilos,kg,20.0,texto de la unidad ODEPA,alta,1929,0.9979
+Poroto granado,$/kilo,Poroto granado,*,Primera,$/saco 25 kilos,kg,25.0,texto de la unidad ODEPA,alta,4784,0.5127
+Poroto granado,$/kilo,Poroto granado,*,Primera,$/saco 30 kilos,kg,30.0,texto de la unidad ODEPA,alta,2132,0.2285
+Poroto granado,$/kilo,Poroto granado,*,Primera,$/malla 25 kilos,kg,25.0,texto de la unidad ODEPA,alta,1700,0.1822
+Poroto granado,$/kilo,Poroto granado,*,Primera,$/malla 30 kilos,kg,30.0,texto de la unidad ODEPA,alta,314,0.0337
+Poroto granado,$/kilo,Poroto granado,*,Primera,$/caja 15 kilos,kg,15.0,texto de la unidad ODEPA,alta,285,0.0305
+Poroto verde,$/kilo,Poroto verde,*,Primera,$/malla 25 kilos,kg,25.0,texto de la unidad ODEPA,alta,10372,0.4833
+Poroto verde,$/kilo,Poroto verde,*,Primera,$/saco 30 kilos,kg,30.0,texto de la unidad ODEPA,alta,4431,0.2065
+Poroto verde,$/kilo,Poroto verde,*,Primera,$/saco 25 kilos,kg,25.0,texto de la unidad ODEPA,alta,3971,0.1851
+Poroto verde,$/kilo,Poroto verde,*,Primera,$/malla 30 kilos,kg,30.0,texto de la unidad ODEPA,alta,1265,0.0589
+Poroto verde,$/kilo,Poroto verde,*,Primera,$/kilo,kg,1.0,texto de la unidad ODEPA,alta,1141,0.0532
+Repollo,$/unidad,Repollo,*,Primera,$/unidad,unidad,1.0,texto de la unidad ODEPA,alta,38295,1.0
+Sandia,$/kilo,Sandia,*,Primera,$/kilo (volumen en unidades),kg,1.0,texto de la unidad ODEPA,alta,3002,0.3393
+Sandia,$/unidad,Sandia,*,Primera,$/unidad,unidad,1.0,texto de la unidad ODEPA,alta,5830,0.659
+Tomate,$/kilo,Tomate,*,Primera,$/bandeja 18 kilos,kg,18.0,texto de la unidad ODEPA,alta,29689,0.5557
+Tomate,$/kilo,Tomate,*,Primera,$/caja 15 kilos,kg,15.0,texto de la unidad ODEPA,alta,7422,0.1389
+Tomate,$/kilo,Tomate,*,Primera,$/caja 10 kilos,kg,10.0,texto de la unidad ODEPA,alta,5318,0.0995
+Tomate,$/kilo,Tomate,*,Primera,$/caja 12 kilos,kg,12.0,texto de la unidad ODEPA,alta,3384,0.0633
+Tomate,$/kilo,Tomate,*,Primera,$/caja 18 kilos,kg,18.0,texto de la unidad ODEPA,alta,3090,0.0578
+Tomate,$/kilo,Tomate,*,Primera,$/bandeja 20 kilos,kg,20.0,texto de la unidad ODEPA,alta,1862,0.0349
+Tomate,$/kilo,Tomate,*,Primera,$/caja 8 kilos,kg,8.0,texto de la unidad ODEPA,alta,1128,0.0211
+Tuna,$/kilo,Tuna,*,Primera,$/caja 18 kilos,kg,18.0,texto de la unidad ODEPA,alta,3123,0.6336
+Tuna,$/kilo,Tuna,*,Primera,$/caja 16 kilos,kg,16.0,texto de la unidad ODEPA,alta,1114,0.226
+Tuna,$/kilo,Tuna,*,Primera,$/caja 20 kilos,kg,20.0,texto de la unidad ODEPA,alta,583,0.1183
+Uva,$/kilo,Uva,*,Primera,$/bandeja 18 kilos,kg,18.0,texto de la unidad ODEPA,alta,9170,0.2869
+Uva,$/kilo,Uva,*,Primera,$/caja 20 kilos,kg,20.0,texto de la unidad ODEPA,alta,5924,0.1853
+Uva,$/kilo,Uva,*,Primera,$/bandeja 10 kilos,kg,10.0,texto de la unidad ODEPA,alta,4047,0.1266
+Uva,$/kilo,Uva,*,Primera,$/bandeja 8 kilos,kg,8.0,texto de la unidad ODEPA,alta,3906,0.1222
+Uva,$/kilo,Uva,*,Primera,$/caja 18 kilos,kg,18.0,texto de la unidad ODEPA,alta,2648,0.0828
+Uva,$/kilo,Uva,*,Primera,$/caja 15 kilos,kg,15.0,texto de la unidad ODEPA,alta,2223,0.0696
+Uva,$/kilo,Uva,*,Primera,$/caja 25 kilos,kg,25.0,texto de la unidad ODEPA,alta,1309,0.041
+Uva,$/kilo,Uva,*,Primera,$/caja 23 kilos,kg,23.0,texto de la unidad ODEPA,alta,692,0.0217
+Zanahoria,$/kilo,Zanahoria,*,Primera,$/saco 20 kilos,kg,20.0,texto de la unidad ODEPA,alta,20209,0.6777
+Zanahoria,$/kilo,Zanahoria,*,Primera,$/saco 40 kilos,kg,40.0,texto de la unidad ODEPA,alta,6045,0.2027
+Zanahoria,$/kilo,Zanahoria,*,Primera,$/saco 25 kilos,kg,25.0,texto de la unidad ODEPA,alta,2155,0.0723
+Zanahoria,$/unidad,Zanahoria,*,Primera,$/unidad,unidad,1.0,texto de la unidad ODEPA,alta,1358,0.0455
+Zapallo italiano,$/unidad,Zapallo italiano,*,Primera,$/caja 50 unidades,unidad,50.0,texto de la unidad ODEPA,alta,9907,0.3627
+Zapallo italiano,$/unidad,Zapallo italiano,*,Primera,$/caja 70 unidades,unidad,70.0,texto de la unidad ODEPA,alta,8192,0.2999
+Zapallo italiano,$/unidad,Zapallo italiano,*,Primera,$/caja 60 unidades,unidad,60.0,texto de la unidad ODEPA,alta,7303,0.2674
+Zapallo italiano,$/unidad,Zapallo italiano,*,Primera,$/caja 36 unidades,unidad,36.0,texto de la unidad ODEPA,alta,1847,0.0676

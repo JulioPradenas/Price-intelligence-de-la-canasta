@@ -19,6 +19,14 @@ seeds:
         codigo_subclase: varchar
         codigo_clase: varchar
         codigo_grupo: varchar
+    cruce_productos:
+      +column_types:
+        producto_consumidor: varchar
+        producto_mayorista: varchar
+        variedad: varchar
+        calidad: varchar
+        unidad_consumidor: varchar
+        unidad_mayorista: varchar
     mapa_odepa_ipc:
       +column_types:
         codigo_producto_ipc: varchar
