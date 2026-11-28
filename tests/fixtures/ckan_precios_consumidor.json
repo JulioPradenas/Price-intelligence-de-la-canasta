@@ -1,0 +1,34 @@
+{
+  "success": true,
+  "result": {
+    "id": "d4646b7f-0d2e-4567-b6fa-932b1a6bb3f3",
+    "name": "precios-consumidor",
+    "title": "Precios al Consumidor",
+    "resources": [
+      {
+        "id": "9f885df4-afeb-4b75-8bab-9334f79db00f",
+        "name": "Detalle de Precios Consumidor año 2026",
+        "format": "CSV",
+        "size": 54401903,
+        "last_modified": "2026-11-27T12:45:18.219989",
+        "url": "https://datos.odepa.gob.cl/dataset/d4646b7f-0d2e-4567-b6fa-932b1a6bb3f3/resource/9f885df4-afeb-4b75-8bab-9334f79db00f/download/precio_consumidor_2026.csv"
+      },
+      {
+        "id": "eab239c4-e338-4cde-a9e0-7c4f27826030",
+        "name": "Detalle de Precios Consumidor año 2025",
+        "format": "CSV",
+        "size": 60391246,
+        "last_modified": "2026-04-29T19:42:51.079385",
+        "url": "https://datos.odepa.gob.cl/dataset/d4646b7f-0d2e-4567-b6fa-932b1a6bb3f3/resource/eab239c4-e338-4cde-a9e0-7c4f27826030/download/precio_consumidor_2025.csv"
+      },
+      {
+        "id": "0c3bb1cb-d52e-4c22-8c8a-e8451123afcd",
+        "name": "Detalle de Precios Consumidor año 2008",
+        "format": "CSV",
+        "size": 1634838,
+        "last_modified": "2026-03-25T16:39:28.770786",
+        "url": "https://datos.odepa.gob.cl/dataset/d4646b7f-0d2e-4567-b6fa-932b1a6bb3f3/resource/0c3bb1cb-d52e-4c22-8c8a-e8451123afcd/download/precio_consumidor_2008.csv"
+      }
+    ]
+  }
+}

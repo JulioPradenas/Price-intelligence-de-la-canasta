@@ -52,6 +52,8 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["network: llama a servicios externos reales (se omite por defecto; correr con -m network)"]
+addopts = "-m \"not network\""
 
 [tool.dagster]
 module_name = "pic.orchestration.definitions"
