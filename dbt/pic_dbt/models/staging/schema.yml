@@ -14,3 +14,13 @@ models:
         tests: [not_null]
       - name: precio_promedio
         tests: [not_null]
+
+  - name: stg_odepa_mayorista
+    description: Precios diarios mayoristas de frutas y hortalizas, tipados, con unidad base (kg o unidad) cuando la unidad declara cantidad.
+    columns:
+      - name: fecha
+        tests: [not_null]
+      - name: producto
+        tests: [not_null]
+      - name: precio_promedio
+        tests: [not_null]

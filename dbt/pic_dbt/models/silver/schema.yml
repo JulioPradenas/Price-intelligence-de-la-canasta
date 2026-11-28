@@ -8,3 +8,19 @@ models:
         tests: [not_null]
       - name: precio_promedio
         tests: [not_null]
+
+  - name: int_mayorista_semanal
+    description: >
+      Precio mayorista semanal en la unidad base del consumidor, ponderado por volumen, para los pares del cruce con confianza alta o media.
+    columns:
+      - name: semana_inicio
+        tests: [not_null]
+      - name: producto_consumidor
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('cruce_productos')
+                field: producto_consumidor
+      - name: precio_mayorista_base
+        tests: [not_null]
