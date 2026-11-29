@@ -42,7 +42,7 @@ def test_forecasts_come_back_on_the_price_scale(forecasts):
 
 
 def test_global_backtest_passes_the_leakage_guard(forecasts):
-    _, result = forecasts
+    frame, result = forecasts
     panel = frame.assign(y=np.exp(frame["y"]))
 
     assert_no_leakage(result, panel)
