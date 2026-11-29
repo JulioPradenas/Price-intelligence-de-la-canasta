@@ -1,6 +1,6 @@
 """Extrae el panel de series elegibles a data/interim/panel_nixtla.parquet y data/interim/series_meta.parquet.
 
-    uv run python scripts/build_panel_nixtla.py
+uv run python scripts/build_panel_nixtla.py
 """
 
 from pathlib import Path
