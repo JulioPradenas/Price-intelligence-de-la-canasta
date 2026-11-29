@@ -96,3 +96,18 @@ Verificación: `weekly_refresh.execute_in_process(partition_key="2026")` contra 
 La carga desde cero es un backfill de las 19 particiones (2008 a 2026) de los assets bronze desde la UI de Dagster (`make dagster`), seguido del job; el job semanal solo refresca el año en curso.
 
 El `dbt build` dentro de Dagster pasa el warehouse como ruta absoluta (`WAREHOUSE_PATH`), porque dbt corre con el directorio del proyecto como cwd.
+
+## Panel Nixtla (Fase 6, día 1)
+
+`scripts/build_panel_nixtla.py` extrae las series elegibles a `data/interim/panel_nixtla.parquet` (`unique_id`, `ds`, `y`, `es_imputado`) y los atributos de cada serie a `series_meta.parquet`. Ambos archivos son locales (`data/interim/` está en .gitignore).
+
+| Medida | Valor |
+|---|---|
+| Forma | 924.391 filas x 4 columnas |
+| Series | 1.614, de 2014-07-21 a 2026-11-23 |
+| Tipos | `unique_id` object, `ds` datetime64, `y` float64, `es_imputado` bool |
+| Nulos | 0 |
+| Semanas imputadas | 3,46 % (interpolación lineal para tener una grilla semanal completa) |
+| Precios <= 0 | 0 |
+
+Las métricas de la Fase 6 se calculan solo sobre semanas observadas (`es_imputado = false`).
