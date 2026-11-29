@@ -144,3 +144,24 @@ Lectura:
 Límites: AutoETS y AutoARIMA se corrieron sin estacionalidad (`season_length=1`). Con periodo 52, AutoETS tarda ~45 min y AutoARIMA no termina en CPU local. Los 12 orígenes cubren solo el último año (nov-2025 a nov-2026): una sola Navidad, un solo septiembre y un solo verano, así que la comparación entre modelos en fechas especiales descansa en un año.
 
 Reproducción: `uv run python scripts/build_panel_nixtla.py && uv run python scripts/run_baselines.py && uv run python scripts/evaluate_baselines.py`. La corrida de baselines tarda ~15 min con 8 núcleos, con 1 hilo de BLAS por proceso (sin eso satura la máquina y tarda más de una hora). MLflow: `uv run mlflow ui --backend-store-uri sqlite:///mlflow.db`, experimento `baselines`, 4 runs comparables.
+
+## Modelo global LightGBM (Fase 7, días 1 a 3)
+
+**Features** (`pic.forecasting.features`, `scripts/build_model_frame.py`): target = log(precio), diferenciado a 1 semana; lags 1, 2, 4 y 52; medias móviles de 4 y 13 semanas; mes y semana del año; calendario (días feriados, fiestas patrias, Navidad, Año Nuevo, Semana Santa); `region_id`, `tipo_punto`, `grupo`, `producto_base` y `unidad_base` como categóricas; precio mayorista nacional (solo 398 series de frutas y hortalizas, 24 % de las filas) y dólar, ambos en log.
+**Sin leakage por construcción:** el mayorista y el dólar entran rezagados 8 semanas, igual al horizonte máximo, así que en cualquier origen el valor que usa el modelo ya estaba publicado. Tres tests lo cubren: el desplazamiento de las covariables, que el pronóstico no cambia al alterar el target posterior al cutoff, y `assert_no_leakage` sobre el backtest real.
+
+**Backtest con los mismos 12 orígenes** (1,6 min): MASE **1,644** frente a 1,688 de AutoARIMA (2,6 % mejor) y 1,823 de Naive (9,8 %).
+
+**Intervalos.** `PredictionIntervals` de mlforecast con 3 ventanas quedó muy corto: cobertura 65,7 % (nivel 80) y 70,7 % (nivel 90). Calibra por serie con 3 puntos, así que el cuantil es poco más que el máximo de 3 errores. Lo reemplacé por conformal split propio (`pic.forecasting.conformal`): el score es |log(y / yhat)|, la calibración se agrupa por horizonte entre todas las series, y cada origen usa solo residuales de orígenes anteriores con precio objetivo ya conocido (`ds <= cutoff`). El test lo comprueba alterando el target futuro.
+El primer origen no tiene con qué calibrarse y queda fuera; los 5 modelos se comparan sobre los mismos 11 orígenes restantes (135.576 pronósticos):
+
+| Modelo | MASE | CRPS aprox. (CLP) | Cobertura 80 % | Cobertura 90 % |
+|---|---|---|---|---|
+| Naive | 1,818 | 146,6 | 80,3 % | 90,1 % |
+| SeasonalNaive | 3,517 | 242,9 | 79,6 % | 88,6 % |
+| AutoETS | 1,712 | 131,4 | 79,7 % | 89,8 % |
+| AutoARIMA | 1,690 | 129,1 | 79,8 % | 89,8 % |
+| **LightGBM global** | **1,647** | **125,6** | 79,8 % | 89,8 % |
+
+La cobertura queda dentro de ±3 pp del nominal en todos. El conformal pooled corrige también los intervalos de AutoARIMA (de 75,7 % a 79,8 % en el nivel 80).
+Límite: la mejora del global sobre AutoARIMA es chica (2,6 % en MASE, 2,7 % en CRPS). El tuning y el análisis por segmento (días 4 y 5) deciden si es un champion.
