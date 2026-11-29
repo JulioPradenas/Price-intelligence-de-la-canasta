@@ -10,8 +10,7 @@ def _panel(n_series=3, n_weeks=80):
     dates = pd.date_range("2024-01-01", periods=n_weeks, freq="W-MON")
     rng = np.random.default_rng(0)
     series = [
-        pd.DataFrame({"unique_id": f"s{i}", "ds": dates, "y": 100 + 50 * i + np.cumsum(rng.normal(0, 3, n_weeks))})
-        for i in range(n_series)
+        pd.DataFrame({"unique_id": f"s{i}", "ds": dates, "y": 100 + 50 * i + np.cumsum(rng.normal(0, 3, n_weeks))}) for i in range(n_series)
     ]
     return pd.concat(series, ignore_index=True)
 
