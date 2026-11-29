@@ -111,3 +111,36 @@ El `dbt build` dentro de Dagster pasa el warehouse como ruta absoluta (`WAREHOUS
 | Precios <= 0 | 0 |
 
 Las métricas de la Fase 6 se calculan solo sobre semanas observadas (`es_imputado = false`).
+
+## Baselines y backtesting (Fase 6, días 2 a 5)
+
+Marco: `pic.forecasting.backtest` (statsforecast `cross_validation`), 12 orígenes, h = 8 semanas, paso de 4, sobre las 1.614 series elegibles. Los 12 cutoffs van del 2025-11-24 al 2026-09-28 (cada 28 días), con 154.944 pronósticos por modelo (1.614 series x 12 orígenes x 8 semanas). El test `test_training_data_never_goes_past_the_cutoff` comprueba que ningún dato de entrenamiento supera el cutoff, y `assert_no_leakage` corre sobre cada backtest real.
+Las métricas usan solo semanas observadas (`es_imputado = false`). Escala del MASE: media del |diferencia a 1 semana| de cada serie con datos hasta su cutoff.
+
+Todo el universo, promedio sobre los 8 horizontes:
+
+| Modelo | MASE | CRPS aprox. (CLP) | Pinball mediana (CLP) | Cobertura 80 % | Cobertura 90 % |
+|---|---|---|---|---|---|
+| Naive | 1,82 | 144,1 | 122,0 | 87,6 % | 92,7 % |
+| SeasonalNaive (52) | 3,51 | 241,2 | 247,3 | 79,5 % | 88,4 % |
+| AutoETS | 1,71 | 116,8 | 110,0 | 82,7 % | 89,8 % |
+| **AutoARIMA** | **1,69** | **115,4** | **107,9** | 75,7 % | 84,1 % |
+
+MASE por horizonte:
+
+| h | Naive | SeasonalNaive | AutoETS | AutoARIMA |
+|---|---|---|---|---|
+| 1 | 1,32 | 3,49 | 1,24 | 1,23 |
+| 2 | 1,51 | 3,54 | 1,43 | 1,42 |
+| 4 | 1,76 | 3,53 | 1,65 | 1,64 |
+| 8 | 2,18 | 3,52 | 2,06 | 2,02 |
+
+Lectura:
+- **La vara a superar es AutoARIMA (MASE 1,69)**, solo 7 % mejor que Naive. Los baselines no estacionales ganan por poco; el modelo global de la Fase 7 tiene que mejorar esto con calendario y relación entre series.
+- **SeasonalNaive es el peor (3,5, plano en el horizonte)**: repetir el precio de hace 52 semanas ignora la inflación del año. No se usa como referencia.
+- **Calibración:** los intervalos de AutoETS (82,7 % y 89,8 %) están cerca de lo nominal. Los de AutoARIMA quedan cortos (75,7 % vs 80 % y 84,1 % vs 90 %) y los de Naive demasiado anchos. Se corrige con conformal en las fases siguientes.
+- CRPS aproximado = 2 x promedio del pinball sobre los cuantiles 0,05; 0,1; 0,5; 0,9; 0,95. Los pinball están en CLP sin escalar, así que pesan más las series de precio alto; el MASE es la métrica comparable entre series.
+
+Límites: AutoETS y AutoARIMA se corrieron sin estacionalidad (`season_length=1`). Con periodo 52, AutoETS tarda ~45 min y AutoARIMA no termina en CPU local. Los 12 orígenes cubren solo el último año (nov-2025 a nov-2026): una sola Navidad, un solo septiembre y un solo verano, así que la comparación entre modelos en fechas especiales descansa en un año.
+
+Reproducción: `uv run python scripts/build_panel_nixtla.py && uv run python scripts/run_baselines.py && uv run python scripts/evaluate_baselines.py`. La corrida de baselines tarda ~15 min con 8 núcleos, con 1 hilo de BLAS por proceso (sin eso satura la máquina y tarda más de una hora). MLflow: `uv run mlflow ui --backend-store-uri sqlite:///mlflow.db`, experimento `baselines`, 4 runs comparables.
