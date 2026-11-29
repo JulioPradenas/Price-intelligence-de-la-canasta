@@ -27,3 +27,4 @@ make bq-sandbox     # dataset gold con expiración de 55 días (proyecto canasta
 | 3. Cruce consumidor ↔ mayorista | S3 | completa (187 pares en 40 productos, ver `docs/adr/002-cruce-productos.md`) |
 | 4. dbt silver | S4 | completa (staging, series semanales, mayorista por unidad base, calendario y tests de calidad; `make dbt-build`) |
 | 5. dbt gold | S5 | completa (panel de 1.614 series, índice de canasta, brecha de canales, 20 KVI y job semanal `weekly_refresh` con freshness checks; resultados en `docs/resultados.md`) |
+| 6. Baselines y backtesting | S6 | completa (backtest rolling-origin 12x8, Naive, SeasonalNaive, AutoETS, AutoARIMA, métricas probabilísticas y MLflow; vara a superar: MASE 1,69) |
