@@ -26,4 +26,4 @@ make bq-sandbox     # dataset gold con expiración de 55 días (proyecto canasta
 | 2. Fuentes complementarias y cobertura | S2 | completa (mayorista, ISUP, indicadores, ponderadores IPC; ventana desde 2014-07-21, ver `docs/adr/001-ventana-entrenamiento.md`) |
 | 3. Cruce consumidor ↔ mayorista | S3 | completa (187 pares en 40 productos, ver `docs/adr/002-cruce-productos.md`) |
 | 4. dbt silver | S4 | completa (staging, series semanales, mayorista por unidad base, calendario y tests de calidad; `make dbt-build`) |
-| 5. dbt gold | S5 | en curso, día 4 de 5 (panel de 1.614 series, índice de canasta, brecha de canales y 20 KVI; resultados en `docs/resultados.md`) |
+| 5. dbt gold | S5 | completa (panel de 1.614 series, índice de canasta, brecha de canales, 20 KVI y job semanal `weekly_refresh` con freshness checks; resultados en `docs/resultados.md`) |

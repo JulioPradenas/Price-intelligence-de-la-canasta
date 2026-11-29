@@ -95,7 +95,8 @@ def main() -> None:
         con.close()
     seed.to_csv(SEED, index=False)
     kvi = seed[seed["es_kvi"]]
-    print(f"candidatos: {len(seed)}  KVI: {len(kvi)}  peso IPC de los KVI: {kvi['ponderacion_pct_alimentos'].sum():.1f}%  series: {kvi['n_series_panel'].sum()}")
+    weight = kvi["ponderacion_pct_alimentos"].sum()
+    print(f"candidatos: {len(seed)}  KVI: {len(kvi)}  peso IPC de los KVI: {weight:.1f}%  series: {kvi['n_series_panel'].sum()}")
     print(seed.to_string(index=False))
 
 

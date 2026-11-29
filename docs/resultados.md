@@ -80,3 +80,19 @@ Supuestos y límites:
 - Se excluyen "verduras de estación" y "frutas de estación": son categorías agregadas del IPC, sin un precio comparable.
 - Quedan fuera por puntaje: azúcar, legumbres, pimiento, leche en polvo, harina, margarina, pavo, endulzantes y zapallo italiano.
 - El benchmark de TimesFM (Fase 6) usa una muestra de ~200 de las 1.099 series KVI.
+
+## Job semanal (Fase 5, día 5)
+
+`weekly_refresh` (`src/pic/orchestration/jobs.py`): recarga bronze (ODEPA consumidor y mayorista, indicadores, ISUP) y corre `dbt build` completo (6 seeds, 2 staging, 5 silver, 3 gold, 71 tests). Excluye solo `ckan_ping`.
+El `schedule` corre los lunes a las 09:00 (America/Santiago) sobre la partición del año en curso, y en las dos primeras semanas de enero también el año anterior.
+
+| Check de frescura | Máximo rezago | Severidad |
+|---|---|---|
+| `bronze/odepa_consumidor`: `max(Fecha inicio)` | 21 días | WARN |
+| `bronze/odepa_mayorista`: `max(Fecha)` | 14 días | WARN |
+| `gold/fct_precio_semanal`: `max(semana_inicio)` | 21 días | WARN |
+
+Verificación: `weekly_refresh.execute_in_process(partition_key="2026")` contra el warehouse real terminó en verde, con los tres checks de frescura aprobados y los dos warnings de calidad conocidos (huecos y saltos de series).
+La carga desde cero es un backfill de las 19 particiones (2008 a 2026) de los assets bronze desde la UI de Dagster (`make dagster`), seguido del job; el job semanal solo refresca el año en curso.
+
+El `dbt build` dentro de Dagster pasa el warehouse como ruta absoluta (`WAREHOUSE_PATH`), porque dbt corre con el directorio del proyecto como cwd.
