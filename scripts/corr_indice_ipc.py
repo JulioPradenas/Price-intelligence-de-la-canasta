@@ -48,6 +48,8 @@ def correlations(con: duckdb.DuckDBPyConnection) -> dict[str, float]:
         "interanual": clean["index_yoy"].corr(clean["cpi_yoy"]),
         "mensual_2022_en_adelante": recent["index_mom"].corr(recent["cpi_mom"]),
         "interanual_2022_en_adelante": recent["index_yoy"].corr(recent["cpi_yoy"]),
+        "interanual_medio_indice_pct": clean["index_yoy"].mean(),
+        "interanual_medio_ipc_pct": clean["cpi_yoy"].mean(),
     }
 
 

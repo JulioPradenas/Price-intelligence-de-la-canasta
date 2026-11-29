@@ -20,7 +20,8 @@ Entrenar y evaluar con datos desde la **semana del 2014-07-21** hasta la última
 
 ## Consecuencias
 
-- El universo es de 1.576 series: Supermercado 749, Feria libre 322, Carnicería 287, Supermercado en Línea 79, Mercado Minorista 64, Panadería 43, Mercado Mayorista 32.
+- El universo es de **1.614 series**: Supermercado 758, Feria libre 348, Carnicería 287, Supermercado en Línea 80, Mercado Minorista 66, Panadería 43, Mercado Mayorista 32.
+- Corrección (29-nov-2026): el análisis original arrojó 1.576 series porque ODEPA escribió con espacios alrededor de `|` los nombres de producto de fines de 2022 y 2023 (`Tomate | Larga vida | Primera`) y cada serie de frutas y hortalizas quedaba partida en dos. Staging ahora normaliza el nombre. La decisión de la ventana no cambia; las cifras de `notebooks/02_cobertura.ipynb` (1.576) corresponden a antes de la corrección.
 - Se pierde historia de la Metropolitana de 2008 a 2014 que habría dado 39 series más con 10 años. No se considera relevante frente al riesgo de mezclar dos paneles distintos.
 - Si el INE o ODEPA cambian la metodología otra vez, se vuelve a correr el notebook y se actualiza esta decisión.
 - El universo se vuelve a calcular en silver con el mismo criterio; esta decisión no lo fija, solo fija la ventana.

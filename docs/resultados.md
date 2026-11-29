@@ -9,19 +9,21 @@ Cifras reproducibles con `make dbt-build` sobre el warehouse local (corte: seman
 | Medida | Valor |
 |---|---|
 | Filas | 1.342.388 |
-| Series totales en la ventana | 10.397 |
-| **Series elegibles** (`es_elegible`) | **1.576** (827.422 filas) |
+| Series totales en la ventana | 6.720 |
+| **Series elegibles** (`es_elegible`) | **1.614** (892.369 filas) |
 | Criterio | al menos 156 semanas observadas y menos de 10 % de huecos en las últimas 156 semanas |
 | Regiones y productos base de las elegibles | 9 regiones, 111 productos base |
 
-Series elegibles por tipo de punto: Supermercado 749, Feria libre 322, Carnicería 287, Supermercado en Línea 79, Mercado Minorista 64, Panadería 43, Mercado Mayorista 32.
+Series elegibles por tipo de punto: Supermercado 758, Feria libre 348, Carnicería 287, Supermercado en Línea 80, Mercado Minorista 66, Panadería 43, Mercado Mayorista 32.
 
-Series elegibles por grupo: Carne bovina 410, Hortalizas 385, Abarrotes y otros 231, Carne de Cerdo - Ave - Cordero 170, Lácteos - Huevos - Margarinas 157, Frutas 135, Pan 88.
-Las frutas son las más afectadas por el criterio: 135 de 5.477 series (la fruta es estacional y tiene huecos largos).
+Series elegibles por grupo: Carne bovina 410, Hortalizas 406, Abarrotes y otros 231, Carne de Cerdo - Ave - Cordero 170, Lácteos - Huevos - Margarinas 157, Frutas 152, Pan 88.
+Las frutas son las más afectadas por el criterio: 152 de 3.268 series (la fruta es estacional y tiene huecos largos).
 
-Por unidad base: 1.213 en kg, 323 en unidades y 40 en litros.
+Por unidad base: 1.237 en kg, 337 en unidades y 40 en litros.
 
-El test `fct_precio_semanal_universo_1576` falla si el universo deja de coincidir con el del ADR 001.
+El test `fct_precio_semanal_universo_1614` falla si el universo deja de coincidir con el del ADR 001.
+
+**Corrección del 29-nov-2026.** Entre fines de 2022 y 2023 ODEPA escribió los nombres de producto con espacios alrededor de `|` (`Tomate | Larga vida | Primera`). Eso partía cada serie de frutas y hortalizas en dos y las dejaba sin datos en 2023, el año base, por lo que ninguna entraba al índice. `stg_odepa_consumidor` ahora colapsa esos espacios. El universo pasó de 1.576 a 1.614 series y los huecos de calidad de 555 a 291.
 
 ## Índice de canasta (Fase 5, día 2)
 
@@ -31,9 +33,9 @@ Se usan las series elegibles al por menor mapeadas a un producto IPC con al meno
 
 | Medida | Valor |
 |---|---|
-| Productos IPC con serie por semana | 16 a 19 de los 36 mapeados |
-| Peso de la división de alimentos cubierto | 41 a 44 % |
-| Promedio anual del índice nacional | 2014: 58,1; 2019: 62,9; 2022: 90,9; 2023: 100,0; 2025: 110,3; 2026: 113,1 |
+| Productos IPC con serie por semana | 25 a 31 de los 36 mapeados |
+| Peso de la división de alimentos cubierto | 51 a 57 % |
+| Promedio anual del índice nacional | 2014: 58,0; 2019: 64,2; 2022: 90,6; 2023: 100,0; 2025: 108,2; 2026: 111,9 |
 
 El test `fct_indice_canasta_suma_contribuciones` verifica que Σ contribuciones = índice (tolerancia 1e-6) y que los pesos suman 1 en cada semana y ámbito.
 
@@ -42,11 +44,11 @@ El test `fct_indice_canasta_suma_contribuciones` verifica que Σ contribuciones 
 | Frecuencia | Correlación |
 |---|---|
 | Variación mensual | 0,58 |
-| Variación interanual | 0,92 |
-| Variación mensual desde 2022 | 0,61 |
-| Variación interanual desde 2022 | 0,98 |
+| Variación interanual | 0,87 |
+| Variación mensual desde 2022 | 0,70 |
+| Variación interanual desde 2022 | 0,97 |
 
-El índice sube más que el IPC general (interanual medio 6,5 % frente a 4,6 %), lo esperable para una canasta solo de alimentos en un período de alza de precios de alimentos. Para comparar con el IPC de alimentos hay que cargar el subíndice del INE, que no está en bronze.
+El índice sube más que el IPC general (interanual medio 6,2 % frente a 4,6 %), lo esperable para una canasta solo de alimentos en un período de alza de precios de alimentos. Para comparar con el IPC de alimentos hay que cargar el subíndice del INE, que no está en bronze.
 
 ## Brecha entre canales (Fase 5, día 3)
 
@@ -54,9 +56,9 @@ El índice sube más que el IPC general (interanual medio 6,5 % frente a 4,6 %),
 
 | Medida | Valor |
 |---|---|
-| Filas | 232.821 (3.590 combinaciones región x producto x unidad) |
-| Filas con percentiles (al menos 26 semanas previas) | 152.074 |
+| Filas | 232.821 (2.235 combinaciones región x producto x unidad) |
+| Filas con percentiles (al menos 26 semanas previas) | 172.911 |
 | Ratio mediano supermercado / feria | 1,47 |
-| Semanas con ratio sobre su propio p90 rodante | 12,4 % de las filas con percentiles |
+| Semanas con ratio sobre su propio p90 rodante | 12,3 % de las filas con percentiles |
 
 `ratio_p50_104s` y `ratio_p90_104s` se calculan con una ventana de 728 días que termina el día anterior a la semana evaluada. El test `fct_brecha_canal_sin_leakage` recalcula los percentiles de una muestra de filas solo con semanas previas y exige coincidencia.

@@ -15,7 +15,7 @@ renamed as (
         trim(replace("Sector", chr(160), ' ')) as sector,
         trim(replace("Tipo de punto monitoreo", chr(160), ' ')) as tipo_punto,
         trim(replace("Grupo", chr(160), ' ')) as grupo,
-        trim(replace("Producto", chr(160), ' ')) as producto,
+        regexp_replace(trim(replace("Producto", chr(160), ' ')), '\s*\|\s*', '|', 'g') as producto,
         trim(replace(split_part("Producto", '|', 1), chr(160), ' ')) as producto_base,
         nullif(trim(split_part("Producto", '|', 2)), '') as variedad,
         nullif(trim(split_part("Producto", '|', 3)), '') as calidad,
