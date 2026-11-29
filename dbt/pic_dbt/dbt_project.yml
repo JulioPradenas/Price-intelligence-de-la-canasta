@@ -13,6 +13,9 @@ clean-targets: [target, dbt_packages]
 seeds:
   pic_dbt:
     +schema: silver
+    kvi:
+      +column_types:
+        codigo_producto_ipc: varchar
     ponderadores_ipc:
       +column_types:
         codigo_producto: varchar

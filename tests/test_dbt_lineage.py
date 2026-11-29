@@ -16,6 +16,7 @@ def test_dbt_seeds_are_in_the_dagster_graph():
         AssetKey(["silver", "cruce_productos"]),
         AssetKey(["silver", "ponderadores_ipc"]),
         AssetKey(["silver", "mapa_odepa_ipc"]),
+        AssetKey(["silver", "kvi"]),
     } <= keys
 
 

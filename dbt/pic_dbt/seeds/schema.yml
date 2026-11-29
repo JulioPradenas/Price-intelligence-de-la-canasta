@@ -46,3 +46,26 @@ seeds:
           - accepted_values:
               arguments:
                 values: [alta, media, baja]
+
+  - name: kvi
+    description: >
+      Candidatos a KVI (Key Value Items) con su ranking. `es_kvi` marca los 20 primeros por puntaje = ponderación IPC x factor de frecuencia de compra
+      (alta 1,0; media 0,6; baja 0,3). La frecuencia es un supuesto documentado en scripts/build_kvi_seed.py. Generado con ese script.
+    columns:
+      - name: codigo_producto_ipc
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('ponderadores_ipc')
+                field: codigo_producto
+      - name: ranking
+        tests: [unique, not_null]
+      - name: frecuencia_compra
+        tests:
+          - accepted_values:
+              arguments:
+                values: [alta, media, baja]
+      - name: es_kvi
+        tests: [not_null]

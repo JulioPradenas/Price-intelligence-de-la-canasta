@@ -62,3 +62,21 @@ El índice sube más que el IPC general (interanual medio 6,2 % frente a 4,6 %),
 | Semanas con ratio sobre su propio p90 rodante | 12,3 % de las filas con percentiles |
 
 `ratio_p50_104s` y `ratio_p90_104s` se calculan con una ventana de 728 días que termina el día anterior a la semana evaluada. El test `fct_brecha_canal_sin_leakage` recalcula los percentiles de una muestra de filas solo con semanas previas y exige coincidencia.
+
+## KVIs (Fase 5, día 4)
+
+`kvi.csv` (`silver.kvi`, generado con `scripts/build_kvi_seed.py`): 29 productos IPC con serie en el índice, ordenados por puntaje = ponderación IPC (% de la división de alimentos) x factor de frecuencia de compra (alta 1,0; media 0,6; baja 0,3). Los 20 primeros son los KVI (`es_kvi`).
+
+| Medida | Valor |
+|---|---|
+| KVI | 20 de 29 candidatos |
+| Peso IPC de los KVI | 49,5 % de la división de alimentos |
+| Series del panel de los KVI | 1.099 de 1.614 |
+| Frecuencia alta | pan, vacuno, pollo, huevos, palta, papa, leche líquida, tomate, plátano, lechuga, limón, manzana, zanahoria |
+| Frecuencia media | quesos, cerdo, yogur, aceite, pastas, arroz, mantequilla |
+
+Supuestos y límites:
+- Las fuentes del proyecto no traen una encuesta de compras, así que la **frecuencia es un supuesto** por producto, con motivo escrito en el seed (`motivo`). Cambiarla es editar el diccionario del script y regenerar.
+- Se excluyen "verduras de estación" y "frutas de estación": son categorías agregadas del IPC, sin un precio comparable.
+- Quedan fuera por puntaje: azúcar, legumbres, pimiento, leche en polvo, harina, margarina, pavo, endulzantes y zapallo italiano.
+- El benchmark de TimesFM (Fase 6) usa una muestra de ~200 de las 1.099 series KVI.
