@@ -1,0 +1,16 @@
+producto_consumidor,producto_mayorista,variedad,calidad,unidad_mayorista,factor_a_kg,fuente_factor,confianza
+Palta,Palta,Hass,Primera,$/kilo (en caja de 17 kilos),1,la unidad ODEPA ya es $/kilo,alta
+Manzana,Manzana,Granny Smith,Primera,$/bins (400 kilos),400,kilos en el texto de la unidad ODEPA,alta
+Tomate,Tomate,Larga vida,Primera,$/caja 18 kilos,18,kilos en el texto de la unidad ODEPA,alta
+Limón,Limón,Sin especificar,1a amarillo,$/malla 18 kilos,18,kilos en el texto de la unidad ODEPA,alta
+Cebolla,Cebolla,Sin especificar,1a (cosecha),$/malla 18 kilos,18,kilos en el texto de la unidad ODEPA,alta
+Naranja,Naranja,Valencia,Segunda,$/kilo (en caja de 20 kilos),1,la unidad ODEPA ya es $/kilo,alta
+Pimiento,Pimiento,Zafiro rojo,Primera,$/caja 15 kilos,15,kilos en el texto de la unidad ODEPA,alta
+Papa,Papa,Asterix,1a (cosecha),$/saco 25 kilos,25,kilos en el texto de la unidad ODEPA,alta
+Nectarín,Nectarín,Artic Snow,Primera,$/caja 18 kilos empedrada,18,kilos en el texto de la unidad ODEPA,alta
+Durazno,Durazno,Phillips Cling,Primera,$/caja 18 kilos empedrada,18,kilos en el texto de la unidad ODEPA,alta
+Pera,Pera,Packham's Triumph,Primera,$/bins (430 kilos),430,kilos en el texto de la unidad ODEPA,alta
+Plátano,Plátano,Sin especificar,Pintón,$/caja 20 kilos,20,kilos en el texto de la unidad ODEPA,alta
+Ajo,Ajo,Chino,Primera,$/caja 10 kilos,10,kilos en el texto de la unidad ODEPA,alta
+Uva,Uva,Red Globe,Primera,$/caja 20 kilos,20,kilos en el texto de la unidad ODEPA,alta
+Mandarina,Mandarina,Murcott,Primera,$/bandeja 10 kilos,10,kilos en el texto de la unidad ODEPA,alta
