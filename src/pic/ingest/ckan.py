@@ -16,6 +16,29 @@ def ckan_session() -> requests.Session:
     return session
 
 
+def package_search(
+    query: str,
+    *,
+    rows: int = 20,
+    start: int = 0,
+    base_url: str = ODEPA_CKAN_BASE,
+    session: requests.Session | None = None,
+    timeout: float = 60,
+) -> dict[str, Any]:
+    http = session or ckan_session()
+    url = f"{base_url.rstrip('/')}/api/3/action/package_search"
+    response = http.get(url, params={"q": query, "rows": rows, "start": start}, timeout=timeout)
+    response.raise_for_status()
+    payload = response.json()
+    if not payload.get("success"):
+        error = payload.get("error") or "package_search failed"
+        raise CkanError(str(error))
+    result = payload.get("result")
+    if not isinstance(result, dict) or not isinstance(result.get("results"), list):
+        raise CkanError("package_search no trajo results")
+    return result
+
+
 def package_show(
     package_id: str,
     *,
