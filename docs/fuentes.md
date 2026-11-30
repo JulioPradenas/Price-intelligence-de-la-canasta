@@ -98,3 +98,44 @@ El asset `odepa_mayorista` carga cada CSV a `bronze.odepa_mayorista`. Cada fila 
 ## Lo que esto implica para el cruce
 
 Pasar a pesos por kilo exige leer el kilo dentro de `Unidad de comercializacion`. No todas las unidades lo traen (`$/unidad`, `$/caja 15 unidades`). `Volumen` no se puede sumar entre unidades distintas. `Calidad` y `Variedad / Tipo` parten la serie: el cruce con el consumidor, que no trae variedad ni calidad, tiene que elegir una regla de agregación.
+
+## INE, ventas de supermercados
+
+El ISUP es el índice de ventas de supermercados del INE, base promedio 2018=100. El asset `ine_isup` lee el xlsx de la serie nacional empalmada, desestacionalizada y de tendencia-ciclo, en la carpeta Base promedio año 2018=100:
+
+`https://www.ine.gob.cl/docs/default-source/ventas-de-supermercados/cuadros-estadisticos/base-promedio-año-2018-100/serie-mensual-empalmada-desestacionalizada-y-tendencia---ciclo-desde-1991-hasta-la-fecha.xlsx`
+
+El cuadro detallado desde 2018 sigue en `.xls`. Este asset usa el xlsx, que es el que abre openpyxl. La fila es un mes del índice nacional. No trae región ni línea de producto.
+
+El libro leído el 30 de noviembre de 2026 está rotulado Octubre 2026. `bronze.ine_isup` quedó con 430 meses, de enero de 1991 a octubre de 2026. El último mes del archivo tiene que coincidir con ese rótulo; si no, la carga falla. Volver a materializar el asset reemplaza la serie completa.
+
+| Columna | Qué es |
+|---|---|
+| `mes` | Primer día del mes |
+| `indice_empalmado` | Índice empalmado, base 2018=100 |
+| `var_mensual`, `var_12_meses`, `var_acumulada` | Variaciones del índice empalmado, en porcentaje |
+| `indice_desestacionalizado` y sus tres variaciones | Serie desestacionalizada |
+| `tendencia_ciclo`, `var_mensual_anualizada_tendencia` | Tendencia-ciclo |
+| `_ingested_at` | Momento de la carga |
+
+## mindicador
+
+`https://mindicador.cl/api` publica el dólar observado (`dolar`), la UF (`uf`) y el IPC (`ipc`) sin clave. El asset `indicadores` pide cada año desde 2008 hasta el año del último dato del snapshot y lo guarda en `bronze.indicadores`. Si el snapshot trae un punto que el año todavía no lista, ese punto entra igual. Si un día viene repetido con el mismo valor, queda una fila. Si el valor no coincide, la carga falla. Si un año no responde, o responde sin serie, la carga falla y no borra lo que ya estaba. Volver a materializar reemplaza las tres series.
+
+La lectura del 30 de noviembre de 2026 dejó huecos. El endpoint anual de dólar 2016, dólar 2026 y UF 2018 respondió `cursor id … not found` y no trajo serie. Esta tabla no sale de materializar el asset contra esa API: el asset exige cada año y, si falta uno, no toca la tabla. La carga armó las series con los años que sí respondieron y con el snapshot de ese día.
+
+| Indicador | Filas | Desde | Hasta | Hueco |
+|---|---|---|---|---|
+| `dolar` | 4232 | 2008-01-02 | 2026-11-30 | todo 2016, y 2026 salvo el 30 de noviembre (1033.62) |
+| `uf` | 6551 | 2008-01-01 | 2026-12-09 | todo 2018. 2026 llega al 9 de diciembre porque la UF se publica por adelantado. El 30 de noviembre vale 41439.89 |
+| `ipc` | 216 | 2008-01-01 | 2025-12-01 | ninguno entre 2008 y 2025. mindicador no trae IPC de 2026; diciembre 2025 vale -0.2 |
+
+Son 10999 filas. Volver a cargar las mismas series deja el mismo conteo.
+
+| Columna | Qué es |
+|---|---|
+| `indicador` | `dolar`, `uf` o `ipc` |
+| `nombre`, `unidad_medida` | Texto de la API |
+| `fecha` | Día del valor. En el dólar y la UF es el día; en el IPC, el mes |
+| `valor` | Pesos para dólar y UF. El IPC viene en porcentaje |
+| `_ingested_at` | Momento de la carga |
