@@ -55,6 +55,46 @@ El traslape con el consumidor es 2008–2026. El consumidor es semanal; esta ser
 | `Precio maximo` | Precio | Igual que el mínimo |
 | `Precio promedio` | Precio | Igual que el mínimo. En 2026 no tiene nulos |
 
+## Bronze
+
+El asset `odepa_mayorista` carga cada CSV a `bronze.odepa_mayorista`. Cada fila guarda `_source_year` y `_ingested_at`. Volver a materializar un año reemplaza solo ese año. La carga del 30 de noviembre de 2026 dejó 4.180.744 filas. 2026 sigue en 171.773, las mismas que describe esta nota. 2012 y 2013 quedan por debajo de las 80.000 filas; el salto de 2014 se revisa con el mapa de cobertura.
+
+| Año | Filas |
+|---|---|
+| 1994 | 66.570 |
+| 1995 | 91.011 |
+| 1996 | 90.750 |
+| 1997 | 86.189 |
+| 1998 | 93.715 |
+| 1999 | 89.687 |
+| 2000 | 90.936 |
+| 2001 | 93.135 |
+| 2002 | 95.414 |
+| 2003 | 97.755 |
+| 2004 | 98.314 |
+| 2005 | 97.865 |
+| 2006 | 94.117 |
+| 2007 | 89.037 |
+| 2008 | 91.543 |
+| 2009 | 100.234 |
+| 2010 | 95.650 |
+| 2011 | 89.566 |
+| 2012 | 61.204 |
+| 2013 | 70.578 |
+| 2014 | 122.246 |
+| 2015 | 189.379 |
+| 2016 | 195.175 |
+| 2017 | 183.733 |
+| 2018 | 188.088 |
+| 2019 | 191.133 |
+| 2020 | 192.883 |
+| 2021 | 194.776 |
+| 2022 | 188.313 |
+| 2023 | 188.192 |
+| 2024 | 189.754 |
+| 2025 | 202.029 |
+| 2026 | 171.773 |
+
 ## Lo que esto implica para el cruce
 
 Pasar a pesos por kilo exige leer el kilo dentro de `Unidad de comercializacion`. No todas las unidades lo traen (`$/unidad`, `$/caja 15 unidades`). `Volumen` no se puede sumar entre unidades distintas. `Calidad` y `Variedad / Tipo` parten la serie: el cruce con el consumidor, que no trae variedad ni calidad, tiene que elegir una regla de agregación.

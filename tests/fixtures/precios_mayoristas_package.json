@@ -1,0 +1,208 @@
+{
+  "success": true,
+  "result": {
+    "id": "33f10516-acbe-4446-b633-68244b9b6b26",
+    "name": "precios-mayoristas-de-frutas-y-hortalizas",
+    "title": "Precios mayoristas de frutas y hortalizas",
+    "resources": [
+      {
+        "id": "580beca0-e87e-4dd4-9e8a-0bd92773f4a6",
+        "name": "Precios mayoristas de fruta y hortaliza año 2026",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/33f10516-acbe-4446-b633-68244b9b6b26/resource/580beca0-e87e-4dd4-9e8a-0bd92773f4a6/download/precio_mayorista_fruta-hortaliza_2026.csv"
+      },
+      {
+        "id": "92353fad-463e-4e85-a3ff-accb0286d0c5",
+        "name": "Precios mayoristas de fruta y hortaliza año 2025",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/33f10516-acbe-4446-b633-68244b9b6b26/resource/92353fad-463e-4e85-a3ff-accb0286d0c5/download/precio_mayorista_fruta-hortaliza_2025.csv"
+      },
+      {
+        "id": "11b8b84f-f409-4fa8-9764-2c874e703cc3",
+        "name": "Precios mayoristas de fruta y hortaliza año 2024",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/33f10516-acbe-4446-b633-68244b9b6b26/resource/11b8b84f-f409-4fa8-9764-2c874e703cc3/download/precio_mayorista_fruta-hortaliza_2024.csv"
+      },
+      {
+        "id": "10a871e2-3b41-49d3-97b7-4802ee9904d2",
+        "name": "Precios mayoristas de fruta y hortaliza año 2023",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/33f10516-acbe-4446-b633-68244b9b6b26/resource/10a871e2-3b41-49d3-97b7-4802ee9904d2/download/precio_mayorista_fruta-hortaliza_2023.csv"
+      },
+      {
+        "id": "e218e12f-8064-4521-b4be-20015a57893b",
+        "name": "Precios mayoristas de fruta y hortaliza año 2022",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/33f10516-acbe-4446-b633-68244b9b6b26/resource/e218e12f-8064-4521-b4be-20015a57893b/download/precio_mayorista_fruta-hortaliza_2022.csv"
+      },
+      {
+        "id": "a9e084df-9dac-4aee-b935-66a3f8b20504",
+        "name": "Precios mayoristas de fruta y hortaliza año 2021",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/33f10516-acbe-4446-b633-68244b9b6b26/resource/a9e084df-9dac-4aee-b935-66a3f8b20504/download/precio_mayorista_fruta-hortaliza_2021.csv"
+      },
+      {
+        "id": "50c9762d-e2db-4c25-9c8c-64551e7e6fea",
+        "name": "Precios mayoristas de fruta y hortaliza año 2020",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/33f10516-acbe-4446-b633-68244b9b6b26/resource/50c9762d-e2db-4c25-9c8c-64551e7e6fea/download/precio_mayorista_fruta-hortaliza_2020.csv"
+      },
+      {
+        "id": "eca7a423-2f5d-427a-a562-8595ee5a99f0",
+        "name": "Precios mayoristas de fruta y hortaliza año 2019",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/33f10516-acbe-4446-b633-68244b9b6b26/resource/eca7a423-2f5d-427a-a562-8595ee5a99f0/download/precio_mayorista_fruta-hortaliza_2019.csv"
+      },
+      {
+        "id": "48bc89e3-c9d9-4bce-9a01-e1483768cc04",
+        "name": "Precios mayoristas de fruta y hortaliza año 2018",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/33f10516-acbe-4446-b633-68244b9b6b26/resource/48bc89e3-c9d9-4bce-9a01-e1483768cc04/download/precio_mayorista_fruta-hortaliza_2018.csv"
+      },
+      {
+        "id": "b8ba76a6-72bb-406e-bc80-baa82269f50c",
+        "name": "Precios mayoristas de fruta y hortaliza año 2017",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/33f10516-acbe-4446-b633-68244b9b6b26/resource/b8ba76a6-72bb-406e-bc80-baa82269f50c/download/precio_mayorista_fruta-hortaliza_2017.csv"
+      },
+      {
+        "id": "498937d8-f643-4b6b-b83d-cdec25a2df2a",
+        "name": "Precios mayoristas de fruta y hortaliza año 2016",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/33f10516-acbe-4446-b633-68244b9b6b26/resource/498937d8-f643-4b6b-b83d-cdec25a2df2a/download/precio_mayorista_fruta-hortaliza_2016.csv"
+      },
+      {
+        "id": "cbd09d3d-0f0f-4f3a-bcd9-ff4d1f68b979",
+        "name": "Precios mayoristas de fruta y hortaliza año 2015",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/33f10516-acbe-4446-b633-68244b9b6b26/resource/cbd09d3d-0f0f-4f3a-bcd9-ff4d1f68b979/download/precio_mayorista_fruta-hortaliza_2015.csv"
+      },
+      {
+        "id": "9dfccdbb-3055-4a9f-a637-6c86fa6798f1",
+        "name": "Precios mayoristas de fruta y hortaliza año 2014",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/33f10516-acbe-4446-b633-68244b9b6b26/resource/9dfccdbb-3055-4a9f-a637-6c86fa6798f1/download/precio_mayorista_fruta-hortaliza_2014.csv"
+      },
+      {
+        "id": "57cc120d-4e12-419f-88a6-9a1a0e612916",
+        "name": "Precios mayoristas de fruta y hortaliza año 2013",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/33f10516-acbe-4446-b633-68244b9b6b26/resource/57cc120d-4e12-419f-88a6-9a1a0e612916/download/precio_mayorista_fruta-hortaliza_2013.csv"
+      },
+      {
+        "id": "144b5fc0-2e4a-4ade-a874-00164eee2771",
+        "name": "Precios mayoristas de fruta y hortaliza año 2012",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/33f10516-acbe-4446-b633-68244b9b6b26/resource/144b5fc0-2e4a-4ade-a874-00164eee2771/download/precio_mayorista_fruta-hortaliza_2012.csv"
+      },
+      {
+        "id": "c78bff31-dff8-4732-97fc-566e62445112",
+        "name": "Precios mayoristas de fruta y hortaliza año 2011",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/33f10516-acbe-4446-b633-68244b9b6b26/resource/c78bff31-dff8-4732-97fc-566e62445112/download/precio_mayorista_fruta-hortaliza_2011.csv"
+      },
+      {
+        "id": "f1a85b2b-7c0d-4573-bb1f-22e2f12a4960",
+        "name": "Precios mayoristas de fruta y hortaliza año 2010",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/33f10516-acbe-4446-b633-68244b9b6b26/resource/f1a85b2b-7c0d-4573-bb1f-22e2f12a4960/download/precio_mayorista_fruta-hortaliza_2010.csv"
+      },
+      {
+        "id": "25b2864d-873e-4eea-b624-d3cbd19ae351",
+        "name": "Precios mayoristas de fruta y hortaliza año 2009",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/33f10516-acbe-4446-b633-68244b9b6b26/resource/25b2864d-873e-4eea-b624-d3cbd19ae351/download/precio_mayorista_fruta-hortaliza_2009.csv"
+      },
+      {
+        "id": "8a58e937-f880-4cd1-9a2b-dbc2199f6307",
+        "name": "Precios mayoristas de fruta y hortaliza año 2008",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/33f10516-acbe-4446-b633-68244b9b6b26/resource/8a58e937-f880-4cd1-9a2b-dbc2199f6307/download/precio_mayorista_fruta-hortaliza_2008.csv"
+      },
+      {
+        "id": "7e454581-8a89-4f63-b490-46fe062f92fa",
+        "name": "Precios mayoristas de fruta y hortaliza año 2007",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/33f10516-acbe-4446-b633-68244b9b6b26/resource/7e454581-8a89-4f63-b490-46fe062f92fa/download/precio_mayorista_fruta-hortaliza_2007.csv"
+      },
+      {
+        "id": "48da37d0-ef6d-4bbf-a971-e9ddbcf4950f",
+        "name": "Precios mayoristas de fruta y hortaliza año 2006",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/33f10516-acbe-4446-b633-68244b9b6b26/resource/48da37d0-ef6d-4bbf-a971-e9ddbcf4950f/download/precio_mayorista_fruta-hortaliza_2006.csv"
+      },
+      {
+        "id": "96e07052-7656-4c19-920a-f5e8f2d2332b",
+        "name": "Precios mayoristas de fruta y hortaliza año 2005",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/33f10516-acbe-4446-b633-68244b9b6b26/resource/96e07052-7656-4c19-920a-f5e8f2d2332b/download/precio_mayorista_fruta-hortaliza_2005.csv"
+      },
+      {
+        "id": "5340d30e-de27-4b08-a5ce-0a62a2abb69d",
+        "name": "Precios mayoristas de fruta y hortaliza año 2004",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/33f10516-acbe-4446-b633-68244b9b6b26/resource/5340d30e-de27-4b08-a5ce-0a62a2abb69d/download/precio_mayorista_fruta-hortaliza_2004.csv"
+      },
+      {
+        "id": "8abdfb84-3ebf-4cb9-988e-61e6291ba4ef",
+        "name": "Precios mayoristas de fruta y hortaliza año 2003",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/33f10516-acbe-4446-b633-68244b9b6b26/resource/8abdfb84-3ebf-4cb9-988e-61e6291ba4ef/download/precio_mayorista_fruta-hortaliza_2003.csv"
+      },
+      {
+        "id": "93626202-fb5b-48f3-8516-afef7fec91de",
+        "name": "Precios mayoristas de fruta y hortaliza año 2002",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/33f10516-acbe-4446-b633-68244b9b6b26/resource/93626202-fb5b-48f3-8516-afef7fec91de/download/precio_mayorista_fruta-hortaliza_2002.csv"
+      },
+      {
+        "id": "7010fd16-ed95-4393-89da-c8c6b388174b",
+        "name": "Precios mayoristas de fruta y hortaliza año 2001",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/33f10516-acbe-4446-b633-68244b9b6b26/resource/7010fd16-ed95-4393-89da-c8c6b388174b/download/precio_mayorista_fruta-hortaliza_2001.csv"
+      },
+      {
+        "id": "c763ebaf-228b-4857-bdc2-abd057fa9d2d",
+        "name": "Precios mayoristas de fruta y hortaliza año 2000",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/33f10516-acbe-4446-b633-68244b9b6b26/resource/c763ebaf-228b-4857-bdc2-abd057fa9d2d/download/precio_mayorista_fruta-hortaliza_2000.csv"
+      },
+      {
+        "id": "83a842b6-df80-4723-901e-79240aeccb15",
+        "name": "Precios mayoristas de fruta y hortaliza año 1999",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/33f10516-acbe-4446-b633-68244b9b6b26/resource/83a842b6-df80-4723-901e-79240aeccb15/download/precio_mayorista_fruta-hortaliza_1999.csv"
+      },
+      {
+        "id": "3243dae4-0a4b-48f9-92a0-6c0b5d73f086",
+        "name": "Precios mayoristas de fruta y hortaliza año 1998",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/33f10516-acbe-4446-b633-68244b9b6b26/resource/3243dae4-0a4b-48f9-92a0-6c0b5d73f086/download/precio_mayorista_fruta-hortaliza_1998.csv"
+      },
+      {
+        "id": "d7cc0309-3384-4589-aabd-2acfd98b6981",
+        "name": "Precios mayoristas de fruta y hortaliza año 1997",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/33f10516-acbe-4446-b633-68244b9b6b26/resource/d7cc0309-3384-4589-aabd-2acfd98b6981/download/precio_mayorista_fruta-hortaliza_1997.csv"
+      },
+      {
+        "id": "b82a7e72-6973-4585-b20a-f9f2e55fcd58",
+        "name": "Precios mayoristas de fruta y hortaliza año 1996",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/33f10516-acbe-4446-b633-68244b9b6b26/resource/b82a7e72-6973-4585-b20a-f9f2e55fcd58/download/precio_mayorista_fruta-hortaliza_1996.csv"
+      },
+      {
+        "id": "ac147c87-9722-40ca-9be5-4af27c115366",
+        "name": "Precios mayoristas de fruta y hortaliza año 1995",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/33f10516-acbe-4446-b633-68244b9b6b26/resource/ac147c87-9722-40ca-9be5-4af27c115366/download/precio_mayorista_fruta-hortaliza_1995.csv"
+      },
+      {
+        "id": "8f679f9a-848a-49b6-ad60-96b0297b9782",
+        "name": "Precios mayoristas de fruta y hortaliza año 1994",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/33f10516-acbe-4446-b633-68244b9b6b26/resource/8f679f9a-848a-49b6-ad60-96b0297b9782/download/precio_mayorista_fruta-hortaliza_1994.csv"
+      }
+    ]
+  }
+}
