@@ -14,3 +14,35 @@ Plátano,Plátano,Sin especificar,Pintón,$/caja 20 kilos,20,kilos en el texto d
 Ajo,Ajo,Chino,Primera,$/caja 10 kilos,10,kilos en el texto de la unidad ODEPA,alta
 Uva,Uva,Red Globe,Primera,$/caja 20 kilos,20,kilos en el texto de la unidad ODEPA,alta
 Mandarina,Mandarina,Murcott,Primera,$/bandeja 10 kilos,10,kilos en el texto de la unidad ODEPA,alta
+Frutilla,Frutilla,Sin especificar,Primera,$/bandeja 7 kilos,7,kilos en el texto de la unidad ODEPA,alta
+Kiwi,Kiwi,Hayward,Primera,$/kilo (en caja de 18 kilos),1,la unidad ODEPA ya es $/kilo,alta
+Poroto verde,Poroto verde,Sin especificar,Primera,$/saco 30 kilos,30,kilos en el texto de la unidad ODEPA,alta
+Chirimoya,Chirimoya,Cultivar IV Región,Primera,$/kilo (en caja de 15 kilos),1,la unidad ODEPA ya es $/kilo,alta
+Cereza,Cereza,Lapins,Primera,$/bandeja 10 kilos,10,kilos en el texto de la unidad ODEPA,alta
+Espinaca,Espinaca,Sin especificar,Primera,$/cuna 10 kilos,10,kilos en el texto de la unidad ODEPA,alta
+Mango,Mango,Sin especificar,Primera,$/bandeja 4 kilos,4,kilos en el texto de la unidad ODEPA,alta
+Tuna,Tuna,Sin especificar,Primera,$/caja 18 kilos,18,kilos en el texto de la unidad ODEPA,alta
+Pepino dulce,Pepino dulce,Sin especificar,Primera,$/caja 18 kilos,18,kilos en el texto de la unidad ODEPA,alta
+Ciruela,Ciruela,Larry Ann,Primera,$/caja 18 kilos granel,18,kilos en el texto de la unidad ODEPA,alta
+Poroto granado,Poroto granado,Sin especificar,Primera,$/saco 30 kilos,30,kilos en el texto de la unidad ODEPA,alta
+Haba,Haba,Sin especificar,Primera,$/saco 30 kilos,30,kilos en el texto de la unidad ODEPA,alta
+Arveja Verde,Arveja Verde,Perfection,Primera,$/saco 30 kilos,30,kilos en el texto de la unidad ODEPA,alta
+Espárragos,Espárragos,Verde,Primera,$/kilo,1,la unidad ODEPA ya es $/kilo,alta
+Damasco,Damasco,Castle Brite,Primera,$/caja 18 kilos granel,18,kilos en el texto de la unidad ODEPA,alta
+Arándano (blue),Arándano (blue),Sin especificar,Primera,$/bandeja 2 kilos,2,kilos en el texto de la unidad ODEPA,alta
+Frambuesa,Frambuesa,Sin especificar,Primera,$/bandeja 2 kilos,2,kilos en el texto de la unidad ODEPA,alta
+Maracuyá,Maracuyá,Sin especificar,Primera,$/caja 20 kilos,20,kilos en el texto de la unidad ODEPA,alta
+Locoto,Locoto,Sin especificar,Primera,$/caja 20 kilos,20,kilos en el texto de la unidad ODEPA,alta
+Zapallo,Zapallo,Camote,1a (guarda),$/kilo (volumen en unidades),1,"la unidad dice $/kilo, pero el volumen está en unidades",media
+Lechuga,Lechuga,Milanesa,Segunda,$/cien,,la unidad ODEPA no escribe kilos,baja
+Repollo,Repollo,Crespo record,Primera,$/unidad,,la unidad ODEPA no escribe kilos,baja
+Zanahoria,Zanahoria,Sin especificar,Segunda,$/mil (volumen en unidades),,la unidad ODEPA no escribe kilos,baja
+Coliflor,Coliflor,Sin especificar,Primera,$/unidad,,la unidad ODEPA no escribe kilos,baja
+Brócoli,Brócoli,Sin especificar,Primera,$/unidad,,la unidad ODEPA no escribe kilos,baja
+Choclo,Choclo,Dulce o Americano,Primera,$/cien,,la unidad ODEPA no escribe kilos,baja
+Melón,Melón,Tuna,Primera,$/unidad,,la unidad ODEPA no escribe kilos,baja
+Apio,Apio,Americana (o),Primera,$/docena de matas,,la unidad ODEPA no escribe kilos,baja
+Pepino ensalada,Pepino ensalada,Sin especificar,Primera,$/cien,,la unidad ODEPA no escribe kilos,baja
+Zapallo italiano,Zapallo italiano,Sin especificar,Primera,$/cien,,la unidad ODEPA no escribe kilos,baja
+Sandia,Sandia,Sin especificar,Primera,$/unidad,,la unidad ODEPA no escribe kilos,baja
+Alcachofa,Alcachofa,Argentina(o),Segunda,$/cien,,la unidad ODEPA no escribe kilos,baja

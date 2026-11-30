@@ -1,9 +1,13 @@
 # Cruce consumidor ↔ mayorista
 
-Fase 3, día 2. El seed es `dbt/pic_dbt/seeds/cruce_productos.csv`. Tiene 15 pares. El día 3 completa la lista.
+Fase 3, día 3. El seed es `dbt/pic_dbt/seeds/cruce_productos.csv`. Tiene los 47 productos que comparten nombre. Aceituna no entra: no está en el mayorista.
 
-Cada par usa el mismo nombre de producto en los dos lados. La variedad y la calidad son las más frecuentes de esa unidad en el bronze mayorista, con la grafía de ODEPA. `Artic Snow` y `Packham's Triumph` quedan como vienen.
+La variedad y la calidad son las más frecuentes de la unidad modal en el bronze mayorista, con la grafía de ODEPA.
 
-El factor pasa el precio de la unidad de comercialización a pesos por kilo. Si la unidad ya es `$/kilo`, el factor es 1 y el paréntesis solo dice en qué envase se observó ese kilo. Si el texto trae un solo número de kilos (`caja 18 kilos`, `bins (400 kilos)`), ese número es el factor. La fuente es ese texto. Las 15 filas tienen confianza alta.
+| Confianza | Pares | Regla |
+|---|---|---|
+| alta | 34 | La unidad ya es `$/kilo`, o el texto trae un solo número de kilos. Ese número es `factor_a_kg`. |
+| media | 1 | Zapallo. La unidad dice `$/kilo`, pero también dice que el volumen está en unidades. El factor del precio es 1. |
+| baja | 12 | La unidad no escribe kilos (`$/unidad`, `$/cien`, `$/docena`, `$/mil`). No hay factor. |
 
-Quedan fuera de este corte las unidades con un rango (`1,5 a 2 kilos`), las que dicen `volumen en unidades`, y las que no escriben kilos (`$/unidad`, `$/cien`, `$/docena`).
+El día 4 revisa que el ratio retail/mayorista por kilo caiga en un rango plausible para los pares que sí tienen factor.

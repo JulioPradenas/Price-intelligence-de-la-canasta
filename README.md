@@ -24,4 +24,4 @@ make bq-sandbox     # dataset gold con expiración de 55 días (proyecto canasta
 |---|---|---|
 | 1. Ingesta ODEPA consumidor | S1 | lista: bronze 2008–2026 y EDA |
 | 2. Fuentes complementarias | S2 | lista: bronze, ponderadores y ventana 2015–2025 |
-| 3. Cruce consumidor ↔ mayorista | S3 | en curso (día 2: 15 pares con factor a kilos) |
+| 3. Cruce consumidor ↔ mayorista | S3 | en curso (día 3: 47 pares, 34 con confianza alta) |
