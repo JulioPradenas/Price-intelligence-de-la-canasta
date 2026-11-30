@@ -139,3 +139,15 @@ Son 10999 filas. Volver a cargar las mismas series deja el mismo conteo.
 | `fecha` | Día del valor. En el dólar y la UF es el día; en el IPC, el mes |
 | `valor` | Pesos para dólar y UF. El IPC viene en porcentaje |
 | `_ingested_at` | Momento de la carga |
+
+## Ponderadores IPC de alimentos
+
+La canasta es la del IPC base anual 2023=100. El archivo leído el 30 de noviembre de 2026 es `canasta-ipc-2023=100.xlsx`, en Metodologías de la página del IPC del INE:
+
+`https://www.ine.gob.cl/docs/default-source/índice-de-precios-al-consumidor/metodologias/base-anual-2023-100/canasta-ipc-2023=100.xlsx`
+
+La división Alimentos y bebidas no alcohólicas pesa 22.15348 puntos del IPC. Dentro, el grupo Alimentos pesa 19.91270 y las bebidas no alcohólicas 2.24078. El seed `dbt/pic_dbt/seeds/ponderadores_ipc.csv` trae los 81 productos de esa división, con su subclase y su ponderación. `dbt seed` entra en la fase 4; el archivo ya está en esa carpeta.
+
+Cada fila con producto ODEPA es el nombre anterior a la variedad (el texto antes de `|`). Cortes, grados y variedades del mismo alimento comparten la subclase. Pollo ganso queda en carne de vacuno, que es su grupo ODEPA. Melón y sandía, que ODEPA anota como hortaliza, quedan en frutas de estación.
+
+De los 19.91270 puntos del grupo Alimentos, los productos ODEPA con subclase cubren 12.96538. Es el 65.11% del peso de alimentos. Las bebidas no alcohólicas no entran en ese porcentaje: ODEPA no las publica. Miel, quinoa, cordero y aceituna quedan sin subclase, porque la canasta 2023 no tiene un producto IPC para ellas. El peso de un producto IPC se cuenta una vez, aunque varios productos ODEPA caigan ahí.
