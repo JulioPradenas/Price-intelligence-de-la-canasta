@@ -22,4 +22,4 @@ make bq-sandbox     # dataset gold con expiración de 55 días (proyecto canasta
 
 | Fase | Semana | Estado |
 |---|---|---|
-| 1. Ingesta ODEPA consumidor | S1 | en curso (día 1 completo: entorno local + dataset gold en canasta-516112) |
+| 1. Ingesta ODEPA consumidor | S1 | en curso (día 3: cliente CKAN, 19 recursos 2008–2026, CSV 2026 en `data/raw/`) |
