@@ -1,0 +1,122 @@
+{
+  "success": true,
+  "result": {
+    "name": "precios-consumidor",
+    "resources": [
+      {
+        "id": "9f885df4-afeb-4b75-8bab-9334f79db00f",
+        "name": "Detalle de Precios Consumidor año 2026",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/d4646b7f-0d2e-4567-b6fa-932b1a6bb3f3/resource/9f885df4-afeb-4b75-8bab-9334f79db00f/download/precio_consumidor_2026.csv"
+      },
+      {
+        "id": "eab239c4-e338-4cde-a9e0-7c4f27826030",
+        "name": "Detalle de Precios Consumidor año 2025",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/d4646b7f-0d2e-4567-b6fa-932b1a6bb3f3/resource/eab239c4-e338-4cde-a9e0-7c4f27826030/download/precio_consumidor_2025.csv"
+      },
+      {
+        "id": "5f773b96-6c3a-4017-b871-6340d779ea96",
+        "name": "Detalle de Precios Consumidor año 2024",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/d4646b7f-0d2e-4567-b6fa-932b1a6bb3f3/resource/5f773b96-6c3a-4017-b871-6340d779ea96/download/precio_consumidor_2024.csv"
+      },
+      {
+        "id": "1a73ae5d-f4e2-4706-b2c3-e1e05a23fcb6",
+        "name": "Detalle de Precios Consumidor año 2023",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/d4646b7f-0d2e-4567-b6fa-932b1a6bb3f3/resource/1a73ae5d-f4e2-4706-b2c3-e1e05a23fcb6/download/precio_consumidor_2023.csv"
+      },
+      {
+        "id": "e9c3f2fc-9bb7-4f5f-a529-d1d60d7a61a5",
+        "name": "Detalle de Precios Consumidor año 2022",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/d4646b7f-0d2e-4567-b6fa-932b1a6bb3f3/resource/e9c3f2fc-9bb7-4f5f-a529-d1d60d7a61a5/download/precio_consumidor_2022.csv"
+      },
+      {
+        "id": "554ea0ea-071e-4947-8c09-b871ff75da05",
+        "name": "Detalle de Precios Consumidor año 2021",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/d4646b7f-0d2e-4567-b6fa-932b1a6bb3f3/resource/554ea0ea-071e-4947-8c09-b871ff75da05/download/precio_consumidor_2021.csv"
+      },
+      {
+        "id": "a3862e70-e683-493e-913c-a68d0268c972",
+        "name": "Detalle de Precios Consumidor año 2020",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/d4646b7f-0d2e-4567-b6fa-932b1a6bb3f3/resource/a3862e70-e683-493e-913c-a68d0268c972/download/precio_consumidor_2020.csv"
+      },
+      {
+        "id": "4b3e90f8-6353-4d4b-83c5-ad71e09f9ac2",
+        "name": "Detalle de Precios Consumidor año 2019",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/d4646b7f-0d2e-4567-b6fa-932b1a6bb3f3/resource/4b3e90f8-6353-4d4b-83c5-ad71e09f9ac2/download/precio_consumidor_2019.csv"
+      },
+      {
+        "id": "7b0d6880-cd64-452c-9866-da98df361ed3",
+        "name": "Detalle de Precios Consumidor año 2018",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/d4646b7f-0d2e-4567-b6fa-932b1a6bb3f3/resource/7b0d6880-cd64-452c-9866-da98df361ed3/download/precio_consumidor_2018.csv"
+      },
+      {
+        "id": "46ef5c90-8036-4b91-98ce-be3fb1aa63f4",
+        "name": "Detalle de Precios Consumidor año 2017",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/d4646b7f-0d2e-4567-b6fa-932b1a6bb3f3/resource/46ef5c90-8036-4b91-98ce-be3fb1aa63f4/download/precio_consumidor_2017.csv"
+      },
+      {
+        "id": "d27e1917-c005-4032-b433-4b8ff6c43e2a",
+        "name": "Detalle de Precios Consumidor año 2016",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/d4646b7f-0d2e-4567-b6fa-932b1a6bb3f3/resource/d27e1917-c005-4032-b433-4b8ff6c43e2a/download/precio_consumidor_2016.csv"
+      },
+      {
+        "id": "c9cb178f-bf2f-440c-93a1-3cd783e29fdd",
+        "name": "Detalle de Precios Consumidor año 2015",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/d4646b7f-0d2e-4567-b6fa-932b1a6bb3f3/resource/c9cb178f-bf2f-440c-93a1-3cd783e29fdd/download/precio_consumidor_2015.csv"
+      },
+      {
+        "id": "58faea42-a6b0-4947-9a52-3e38b217a190",
+        "name": "Detalle de Precios Consumidor año 2014",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/d4646b7f-0d2e-4567-b6fa-932b1a6bb3f3/resource/58faea42-a6b0-4947-9a52-3e38b217a190/download/precio_consumidor_2014.csv"
+      },
+      {
+        "id": "23301e1a-7cad-44d3-be0f-d9ea7d6d2696",
+        "name": "Detalle de Precios Consumidor año 2013",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/d4646b7f-0d2e-4567-b6fa-932b1a6bb3f3/resource/23301e1a-7cad-44d3-be0f-d9ea7d6d2696/download/precio_consumidor_2013.csv"
+      },
+      {
+        "id": "398bbc6a-31f0-431d-bbe4-ae259ae11d6f",
+        "name": "Detalle de Precios Consumidor año 2012",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/d4646b7f-0d2e-4567-b6fa-932b1a6bb3f3/resource/398bbc6a-31f0-431d-bbe4-ae259ae11d6f/download/precio_consumidor_2012.csv"
+      },
+      {
+        "id": "27b2e7f6-c89a-4d92-9ce4-4dd30277651f",
+        "name": "Detalle de Precios Consumidor año 2011",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/d4646b7f-0d2e-4567-b6fa-932b1a6bb3f3/resource/27b2e7f6-c89a-4d92-9ce4-4dd30277651f/download/precio_consumidor_2011.csv"
+      },
+      {
+        "id": "c73eda34-82dd-4c33-a6b3-e2297fe50298",
+        "name": "Detalle de Precios Consumidor año 2010",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/d4646b7f-0d2e-4567-b6fa-932b1a6bb3f3/resource/c73eda34-82dd-4c33-a6b3-e2297fe50298/download/precio_consumidor_2010.csv"
+      },
+      {
+        "id": "5fa11f38-7733-48c0-bbdf-23e80f4e262c",
+        "name": "Detalle de Precios Consumidor año 2009",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/d4646b7f-0d2e-4567-b6fa-932b1a6bb3f3/resource/5fa11f38-7733-48c0-bbdf-23e80f4e262c/download/precio_consumidor_2009.csv"
+      },
+      {
+        "id": "0c3bb1cb-d52e-4c22-8c8a-e8451123afcd",
+        "name": "Detalle de Precios Consumidor año 2008",
+        "format": "CSV",
+        "url": "https://datos.odepa.gob.cl/dataset/d4646b7f-0d2e-4567-b6fa-932b1a6bb3f3/resource/0c3bb1cb-d52e-4c22-8c8a-e8451123afcd/download/precio_consumidor_2008.csv"
+      }
+    ]
+  }
+}
