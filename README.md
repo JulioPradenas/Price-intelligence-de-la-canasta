@@ -23,4 +23,4 @@ make bq-sandbox     # dataset gold con expiración de 55 días (proyecto canasta
 | Fase | Semana | Estado |
 |---|---|---|
 | 1. Ingesta ODEPA consumidor | S1 | lista: bronze 2008–2026 y EDA |
-| 2. Fuentes complementarias | S2 | en curso (día 2: `bronze.odepa_mayorista`, 1994–2026) |
+| 2. Fuentes complementarias | S2 | en curso (día 3: `bronze.ine_isup` y `bronze.indicadores`) |
