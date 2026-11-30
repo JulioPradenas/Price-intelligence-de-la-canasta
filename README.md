@@ -22,4 +22,4 @@ make bq-sandbox     # dataset gold con expiración de 55 días (proyecto canasta
 
 | Fase | Semana | Estado |
 |---|---|---|
-| 1. Ingesta ODEPA consumidor | S1 | en curso (día 4: 19 particiones en `bronze.odepa_consumidor`, 2008–2026) |
+| 1. Ingesta ODEPA consumidor | S1 | en curso (día 5: EDA en `notebooks/01_eda_consumidor.ipynb`) |
