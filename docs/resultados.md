@@ -164,4 +164,32 @@ El primer origen no tiene con qué calibrarse y queda fuera; los 5 modelos se co
 | **LightGBM global** | **1,647** | **125,6** | 79,8 % | 89,8 % |
 
 La cobertura queda dentro de ±3 pp del nominal en todos. El conformal pooled corrige también los intervalos de AutoARIMA (de 75,7 % a 79,8 % en el nivel 80).
-Límite: la mejora del global sobre AutoARIMA es chica (2,6 % en MASE, 2,7 % en CRPS). El tuning y el análisis por segmento (días 4 y 5) deciden si es un champion.
+Límite: la mejora del global sobre AutoARIMA es chica (2,6 % en MASE, 2,7 % en CRPS). El tuning y el análisis por segmento (días 4 y 5) siguen más abajo.
+
+
+## Modelo global LightGBM (Fase 7, días 4 y 5)
+
+**Tuning (día 4).** Optuna, 30 trials (20 min) sobre ventanas previas al backtest final, truncadas en 2025-11-24, así que ningún trial ve los orígenes de evaluación. Espacio: `num_leaves`, `learning_rate`, `n_estimators`, `min_child_samples`, `subsample`, `colsample_bytree`, `reg_lambda`. En las ventanas de tuning el mejor trial baja el MASE de 1,568 a 1,554 (0,9 %). Parámetros en `data/interim/best_params.json`, corrida en MLflow (`scripts/tune_global.py`).
+**La mejora no se traslada al backtest final:** con los 12 orígenes, MASE 1,642 tuneado contra 1,644 por defecto; con los 11 orígenes con intervalo, 1,646 contra 1,647, y el mismo CRPS (125,58 contra 125,59). Diferencia dentro del ruido: el tuning no aporta, y se reporta así. El modelo por defecto ya estaba cerca del óptimo de este espacio.
+
+**Comparación por segmento (día 5)** (`scripts/compare_segments.py`, 11 orígenes, 135.576 pronósticos, MASE medio por serie):
+
+| % de series donde LightGBM gana a | Naive | SeasonalNaive | AutoETS | AutoARIMA |
+|---|---|---|---|---|
+| Todas (1.614) | 78,0 % | **94,5 %** | 58,2 % | 50,9 % |
+
+| Grupo | Series | LightGBM | AutoARIMA | % series que gana a AutoARIMA |
+|---|---|---|---|---|
+| Frutas | 152 | **1,511** | 1,812 | 82,2 % |
+| Lácteos, huevos, margarinas | 157 | **2,100** | 2,247 | 65,0 % |
+| Hortalizas | 406 | **1,760** | 1,812 | 53,9 % |
+| Carne de cerdo, ave, cordero | 170 | **1,388** | 1,399 | 50,0 % |
+| Carne bovina | 410 | 1,420 | **1,410** | 39,3 % |
+| Pan | 88 | 1,450 | **1,417** | 35,2 % |
+| Abarrotes y otros | 231 | 1,888 | **1,833** | 42,4 % |
+
+- **Por horizonte** el global parte empatado en h = 1 (1,247 contra 1,248) y la ventaja crece: en h = 8 es 1,936 contra 2,049 (5,5 % mejor).
+- **Por canal** gana en feria libre (1,860 contra 2,057), mercado minorista (2,462 contra 2,677) y carnicería; pierde en mercado mayorista (3,732 contra 3,563) y queda empatado en supermercado y panadería.
+- **Dónde está la ganancia:** frutas, donde el precio mayorista rezagado y el calendario aportan información que una serie sola no tiene. En grupos de precio estable (pan, abarrotes, carne bovina) AutoARIMA es igual o ligeramente mejor.
+
+**Criterio de champion** (`docs/adr/003-champion-modelo-global.md`): LightGBM global con parámetros tuneados.

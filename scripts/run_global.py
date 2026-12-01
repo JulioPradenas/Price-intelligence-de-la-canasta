@@ -5,6 +5,7 @@ uv run python scripts/run_global.py --conformal  # con intervalos conformales 80
 """
 
 import argparse
+import json
 import os
 import time
 from pathlib import Path
@@ -29,13 +30,15 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--conformal", action="store_true")
     parser.add_argument("--tag", default="default")
+    parser.add_argument("--params", type=Path, help="JSON con hiperparámetros (p. ej. data/interim/best_params.json)")
     args = parser.parse_args()
+    params = json.loads(args.params.read_text()) if args.params else None
 
     frame = pd.read_parquet(INTERIM / "model_frame.parquet")
     panel = pd.read_parquet(INTERIM / "panel_nixtla.parquet")
     intervals = PredictionIntervals(n_windows=3, h=8) if args.conformal else None
     started = time.time()
-    forecasts = backtest_global(frame, prediction_intervals=intervals, level=LEVELS if args.conformal else None)
+    forecasts = backtest_global(frame, params=params, prediction_intervals=intervals, level=LEVELS if args.conformal else None)
     minutes = (time.time() - started) / 60
     assert_no_leakage(forecasts, panel)
     name = f"global_{args.tag}"
@@ -49,7 +52,7 @@ def main() -> None:
     mlflow.set_tracking_uri(f"sqlite:///{ROOT / 'mlflow.db'}")
     mlflow.set_experiment("global_lgbm")
     with mlflow.start_run(run_name=name):
-        mlflow.log_params({**DEFAULT_PARAMS, "conformal": args.conformal, "tag": args.tag, "minutos": round(minutes, 1)})
+        mlflow.log_params({**DEFAULT_PARAMS, **(params or {}), "conformal": args.conformal, "tag": args.tag, "minutos": round(minutes, 1)})
         mlflow.log_metrics({k: float(v) for k, v in overall.items() if k not in ("modelo", "h")})
         for _, row in results[results["h"] != "todos"].iterrows():
             mlflow.log_metric(f"mase_h{int(row['h'])}", float(row["mase"]))

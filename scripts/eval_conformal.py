@@ -23,12 +23,13 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--by", nargs="*", default=[])
     parser.add_argument("--tag", default="pooled_h")
+    parser.add_argument("--global-run", default="global_default", dest="global_run")
     args = parser.parse_args()
 
     panel = pd.read_parquet(INTERIM / "panel_nixtla.parquet")
     meta = pd.read_parquet(INTERIM / "series_meta.parquet")[["unique_id", *args.by]]
     base = pd.read_parquet(INTERIM / "baselines_cv.parquet")[["unique_id", "ds", "cutoff", "y", *BASELINES]]
-    glob = pd.read_parquet(INTERIM / "global_default_cv.parquet")[["unique_id", "ds", "cutoff", "LGBM"]]
+    glob = pd.read_parquet(INTERIM / f"{args.global_run}_cv.parquet")[["unique_id", "ds", "cutoff", "LGBM"]]
     forecasts = base.merge(glob, on=["unique_id", "ds", "cutoff"]).merge(meta, on="unique_id")
     models = [*BASELINES, "LGBM"]
     for model in models:
