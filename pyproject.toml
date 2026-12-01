@@ -18,6 +18,7 @@ dependencies = [
     "hierarchicalforecast>=1.2",
     "utilsforecast>=0.2",
     "lightgbm>=4.5",
+    "optuna>=4.0",
     "statsmodels>=0.14",
     "mlflow>=2.20",
     "fastapi>=0.115",
@@ -52,6 +53,8 @@ ignore = ["RUF001", "RUF002", "RUF003"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["network: llama a servicios externos reales (se omite por defecto; correr con -m network)"]
+addopts = "-m \"not network\""
 
 [tool.dagster]
 module_name = "pic.orchestration.definitions"

@@ -1,0 +1,71 @@
+version: 2
+
+seeds:
+  - name: ponderadores_ipc
+    description: >
+      Ponderadores del IPC base anual 2023=100 (INE) para la división 1 (alimentos y bebidas no alcohólicas), a nivel de producto IPC.
+      Fuente: Manual Metodológico IPC base 2023, Anexo 2. ponderacion_pct es el peso en el IPC total (la división suma 22,15348);
+      ponderacion_pct_alimentos es el peso dentro de la división.
+    columns:
+      - name: codigo_producto
+        tests: [unique, not_null]
+      - name: ponderacion_pct
+        tests: [not_null]
+
+  - name: mapa_odepa_ipc
+    description: >
+      Asignación de cada producto base de ODEPA (consumidor) a un producto IPC. codigo_producto_ipc vacío = sin equivalente en la canasta IPC.
+    columns:
+      - name: producto_odepa
+        tests: [not_null]
+      - name: codigo_producto_ipc
+        tests:
+          - relationships:
+              arguments:
+                to: ref('ponderadores_ipc')
+                field: codigo_producto
+              config:
+                where: "codigo_producto_ipc is not null and codigo_producto_ipc <> ''"
+
+  - name: cruce_productos
+    description: >
+      Cruce de frutas y hortalizas entre el consumidor y el mayorista de ODEPA, con el factor para llevar el precio mayorista a la misma unidad base
+      (kg o unidad) que el consumidor: precio_base = precio_mayorista / factor_a_base. El factor sale solo del texto de la unidad; no se asumen pesos.
+    columns:
+      - name: producto_consumidor
+        tests: [not_null]
+      - name: unidad_base
+        tests:
+          - accepted_values:
+              arguments:
+                values: [kg, unidad]
+      - name: factor_a_base
+        tests: [not_null]
+      - name: confianza
+        tests:
+          - accepted_values:
+              arguments:
+                values: [alta, media, baja]
+
+  - name: kvi
+    description: >
+      Candidatos a KVI (Key Value Items) con su ranking. `es_kvi` marca los 20 primeros por puntaje = ponderación IPC x factor de frecuencia de compra
+      (alta 1,0; media 0,6; baja 0,3). La frecuencia es un supuesto documentado en scripts/build_kvi_seed.py. Generado con ese script.
+    columns:
+      - name: codigo_producto_ipc
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('ponderadores_ipc')
+                field: codigo_producto
+      - name: ranking
+        tests: [unique, not_null]
+      - name: frecuencia_compra
+        tests:
+          - accepted_values:
+              arguments:
+                values: [alta, media, baja]
+      - name: es_kvi
+        tests: [not_null]

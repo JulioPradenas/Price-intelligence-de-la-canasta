@@ -1,0 +1,195 @@
+# Resultados
+
+Cifras reproducibles con `make dbt-build` sobre el warehouse local (corte: semana del 2026-11-23).
+
+## Panel de modelamiento (Fase 5, día 1)
+
+`gold.fct_precio_semanal`: una fila por semana x región x tipo de punto x producto x unidad, desde 2014-07-21 (ADR 001).
+
+| Medida | Valor |
+|---|---|
+| Filas | 1.342.388 |
+| Series totales en la ventana | 6.720 |
+| **Series elegibles** (`es_elegible`) | **1.614** (892.369 filas) |
+| Criterio | al menos 156 semanas observadas y menos de 10 % de huecos en las últimas 156 semanas |
+| Regiones y productos base de las elegibles | 9 regiones, 111 productos base |
+
+Series elegibles por tipo de punto: Supermercado 758, Feria libre 348, Carnicería 287, Supermercado en Línea 80, Mercado Minorista 66, Panadería 43, Mercado Mayorista 32.
+
+Series elegibles por grupo: Carne bovina 410, Hortalizas 406, Abarrotes y otros 231, Carne de Cerdo - Ave - Cordero 170, Lácteos - Huevos - Margarinas 157, Frutas 152, Pan 88.
+Las frutas son las más afectadas por el criterio: 152 de 3.268 series (la fruta es estacional y tiene huecos largos).
+
+Por unidad base: 1.237 en kg, 337 en unidades y 40 en litros.
+
+El test `fct_precio_semanal_universo_1614` falla si el universo deja de coincidir con el del ADR 001.
+
+**Corrección del 29-nov-2026.** Entre fines de 2022 y 2023 ODEPA escribió los nombres de producto con espacios alrededor de `|` (`Tomate | Larga vida | Primera`). Eso partía cada serie de frutas y hortalizas en dos y las dejaba sin datos en 2023, el año base, por lo que ninguna entraba al índice. `stg_odepa_consumidor` ahora colapsa esos espacios. El universo pasó de 1.576 a 1.614 series y los huecos de calidad de 555 a 291.
+
+## Índice de canasta (Fase 5, día 2)
+
+`gold.fct_indice_canasta`: base 2023 = 100, nacional y Región Metropolitana, semanal desde 2014-07-21.
+Índice = Σ w_i · (precio de la serie / promedio 2023 de la serie), con w_i el ponderador IPC base 2023 del producto, renormalizado a 1 entre los productos con dato esa semana.
+Se usan las series elegibles al por menor mapeadas a un producto IPC con al menos 26 semanas en 2023.
+
+| Medida | Valor |
+|---|---|
+| Productos IPC con serie por semana | 25 a 31 de los 36 mapeados |
+| Peso de la división de alimentos cubierto | 51 a 57 % |
+| Promedio anual del índice nacional | 2014: 58,0; 2019: 64,2; 2022: 90,6; 2023: 100,0; 2025: 108,2; 2026: 111,9 |
+
+El test `fct_indice_canasta_suma_contribuciones` verifica que Σ contribuciones = índice (tolerancia 1e-6) y que los pesos suman 1 en cada semana y ámbito.
+
+**Correlación con el IPC** (`scripts/corr_indice_ipc.py`). mindicador solo entrega el IPC **general** (no el subíndice de alimentos) y termina en diciembre de 2025, así que la comparación es con el IPC general, 126 meses:
+
+| Frecuencia | Correlación |
+|---|---|
+| Variación mensual | 0,58 |
+| Variación interanual | 0,87 |
+| Variación mensual desde 2022 | 0,70 |
+| Variación interanual desde 2022 | 0,97 |
+
+El índice sube más que el IPC general (interanual medio 6,2 % frente a 4,6 %), lo esperable para una canasta solo de alimentos en un período de alza de precios de alimentos. Para comparar con el IPC de alimentos hay que cargar el subíndice del INE, que no está en bronze.
+
+## Brecha entre canales (Fase 5, día 3)
+
+`gold.fct_brecha_canal`: ratio precio supermercado / feria libre por producto y región (misma serie de producto y unidad en ambos canales), semanal desde 2014-07-21.
+
+| Medida | Valor |
+|---|---|
+| Filas | 232.821 (2.235 combinaciones región x producto x unidad) |
+| Filas con percentiles (al menos 26 semanas previas) | 172.911 |
+| Ratio mediano supermercado / feria | 1,47 |
+| Semanas con ratio sobre su propio p90 rodante | 12,3 % de las filas con percentiles |
+
+`ratio_p50_104s` y `ratio_p90_104s` se calculan con una ventana de 728 días que termina el día anterior a la semana evaluada. El test `fct_brecha_canal_sin_leakage` recalcula los percentiles de una muestra de filas solo con semanas previas y exige coincidencia.
+
+## KVIs (Fase 5, día 4)
+
+`kvi.csv` (`silver.kvi`, generado con `scripts/build_kvi_seed.py`): 29 productos IPC con serie en el índice, ordenados por puntaje = ponderación IPC (% de la división de alimentos) x factor de frecuencia de compra (alta 1,0; media 0,6; baja 0,3). Los 20 primeros son los KVI (`es_kvi`).
+
+| Medida | Valor |
+|---|---|
+| KVI | 20 de 29 candidatos |
+| Peso IPC de los KVI | 49,5 % de la división de alimentos |
+| Series del panel de los KVI | 1.099 de 1.614 |
+| Frecuencia alta | pan, vacuno, pollo, huevos, palta, papa, leche líquida, tomate, plátano, lechuga, limón, manzana, zanahoria |
+| Frecuencia media | quesos, cerdo, yogur, aceite, pastas, arroz, mantequilla |
+
+Supuestos y límites:
+- Las fuentes del proyecto no traen una encuesta de compras, así que la **frecuencia es un supuesto** por producto, con motivo escrito en el seed (`motivo`). Cambiarla es editar el diccionario del script y regenerar.
+- Se excluyen "verduras de estación" y "frutas de estación": son categorías agregadas del IPC, sin un precio comparable.
+- Quedan fuera por puntaje: azúcar, legumbres, pimiento, leche en polvo, harina, margarina, pavo, endulzantes y zapallo italiano.
+- El benchmark de TimesFM (Fase 6) usa una muestra de ~200 de las 1.099 series KVI.
+
+## Job semanal (Fase 5, día 5)
+
+`weekly_refresh` (`src/pic/orchestration/jobs.py`): recarga bronze (ODEPA consumidor y mayorista, indicadores, ISUP) y corre `dbt build` completo (6 seeds, 2 staging, 5 silver, 3 gold, 71 tests). Excluye solo `ckan_ping`.
+El `schedule` corre los lunes a las 09:00 (America/Santiago) sobre la partición del año en curso, y en las dos primeras semanas de enero también el año anterior.
+
+| Check de frescura | Máximo rezago | Severidad |
+|---|---|---|
+| `bronze/odepa_consumidor`: `max(Fecha inicio)` | 21 días | WARN |
+| `bronze/odepa_mayorista`: `max(Fecha)` | 14 días | WARN |
+| `gold/fct_precio_semanal`: `max(semana_inicio)` | 21 días | WARN |
+
+Verificación: `weekly_refresh.execute_in_process(partition_key="2026")` contra el warehouse real terminó en verde, con los tres checks de frescura aprobados y los dos warnings de calidad conocidos (huecos y saltos de series).
+La carga desde cero es un backfill de las 19 particiones (2008 a 2026) de los assets bronze desde la UI de Dagster (`make dagster`), seguido del job; el job semanal solo refresca el año en curso.
+
+El `dbt build` dentro de Dagster pasa el warehouse como ruta absoluta (`WAREHOUSE_PATH`), porque dbt corre con el directorio del proyecto como cwd.
+
+## Panel Nixtla (Fase 6, día 1)
+
+`scripts/build_panel_nixtla.py` extrae las series elegibles a `data/interim/panel_nixtla.parquet` (`unique_id`, `ds`, `y`, `es_imputado`) y los atributos de cada serie a `series_meta.parquet`. Ambos archivos son locales (`data/interim/` está en .gitignore).
+
+| Medida | Valor |
+|---|---|
+| Forma | 924.391 filas x 4 columnas |
+| Series | 1.614, de 2014-07-21 a 2026-11-23 |
+| Tipos | `unique_id` object, `ds` datetime64, `y` float64, `es_imputado` bool |
+| Nulos | 0 |
+| Semanas imputadas | 3,46 % (interpolación lineal para tener una grilla semanal completa) |
+| Precios <= 0 | 0 |
+
+Las métricas de la Fase 6 se calculan solo sobre semanas observadas (`es_imputado = false`).
+
+## Baselines y backtesting (Fase 6, días 2 a 5)
+
+Marco: `pic.forecasting.backtest` (statsforecast `cross_validation`), 12 orígenes, h = 8 semanas, paso de 4, sobre las 1.614 series elegibles. Los 12 cutoffs van del 2025-11-24 al 2026-09-28 (cada 28 días), con 154.944 pronósticos por modelo (1.614 series x 12 orígenes x 8 semanas). El test `test_training_data_never_goes_past_the_cutoff` comprueba que ningún dato de entrenamiento supera el cutoff, y `assert_no_leakage` corre sobre cada backtest real.
+Las métricas usan solo semanas observadas (`es_imputado = false`). Escala del MASE: media del |diferencia a 1 semana| de cada serie con datos hasta su cutoff.
+
+Todo el universo, promedio sobre los 8 horizontes:
+
+| Modelo | MASE | CRPS aprox. (CLP) | Pinball mediana (CLP) | Cobertura 80 % | Cobertura 90 % |
+|---|---|---|---|---|---|
+| Naive | 1,82 | 144,1 | 122,0 | 87,6 % | 92,7 % |
+| SeasonalNaive (52) | 3,51 | 241,2 | 247,3 | 79,5 % | 88,4 % |
+| AutoETS | 1,71 | 116,8 | 110,0 | 82,7 % | 89,8 % |
+| **AutoARIMA** | **1,69** | **115,4** | **107,9** | 75,7 % | 84,1 % |
+
+MASE por horizonte:
+
+| h | Naive | SeasonalNaive | AutoETS | AutoARIMA |
+|---|---|---|---|---|
+| 1 | 1,32 | 3,49 | 1,24 | 1,23 |
+| 2 | 1,51 | 3,54 | 1,43 | 1,42 |
+| 4 | 1,76 | 3,53 | 1,65 | 1,64 |
+| 8 | 2,18 | 3,52 | 2,06 | 2,02 |
+
+Lectura:
+- **La vara a superar es AutoARIMA (MASE 1,69)**, solo 7 % mejor que Naive. Los baselines no estacionales ganan por poco; el modelo global de la Fase 7 tiene que mejorar esto con calendario y relación entre series.
+- **SeasonalNaive es el peor (3,5, plano en el horizonte)**: repetir el precio de hace 52 semanas ignora la inflación del año. No se usa como referencia.
+- **Calibración:** los intervalos de AutoETS (82,7 % y 89,8 %) están cerca de lo nominal. Los de AutoARIMA quedan cortos (75,7 % vs 80 % y 84,1 % vs 90 %) y los de Naive demasiado anchos. Se corrige con conformal en las fases siguientes.
+- CRPS aproximado = 2 x promedio del pinball sobre los cuantiles 0,05; 0,1; 0,5; 0,9; 0,95. Los pinball están en CLP sin escalar, así que pesan más las series de precio alto; el MASE es la métrica comparable entre series.
+
+Límites: AutoETS y AutoARIMA se corrieron sin estacionalidad (`season_length=1`). Con periodo 52, AutoETS tarda ~45 min y AutoARIMA no termina en CPU local. Los 12 orígenes cubren solo el último año (nov-2025 a nov-2026): una sola Navidad, un solo septiembre y un solo verano, así que la comparación entre modelos en fechas especiales descansa en un año.
+
+Reproducción: `uv run python scripts/build_panel_nixtla.py && uv run python scripts/run_baselines.py && uv run python scripts/evaluate_baselines.py`. La corrida de baselines tarda ~15 min con 8 núcleos, con 1 hilo de BLAS por proceso (sin eso satura la máquina y tarda más de una hora). MLflow: `uv run mlflow ui --backend-store-uri sqlite:///mlflow.db`, experimento `baselines`, 4 runs comparables.
+
+## Modelo global LightGBM (Fase 7, días 1 a 3)
+
+**Features** (`pic.forecasting.features`, `scripts/build_model_frame.py`): target = log(precio), diferenciado a 1 semana; lags 1, 2, 4 y 52; medias móviles de 4 y 13 semanas; mes y semana del año; calendario (días feriados, fiestas patrias, Navidad, Año Nuevo, Semana Santa); `region_id`, `tipo_punto`, `grupo`, `producto_base` y `unidad_base` como categóricas; precio mayorista nacional (solo 398 series de frutas y hortalizas, 24 % de las filas) y dólar, ambos en log.
+**Sin leakage por construcción:** el mayorista y el dólar entran rezagados 8 semanas, igual al horizonte máximo, así que en cualquier origen el valor que usa el modelo ya estaba publicado. Tres tests lo cubren: el desplazamiento de las covariables, que el pronóstico no cambia al alterar el target posterior al cutoff, y `assert_no_leakage` sobre el backtest real.
+
+**Backtest con los mismos 12 orígenes** (1,6 min): MASE **1,644** frente a 1,688 de AutoARIMA (2,6 % mejor) y 1,823 de Naive (9,8 %).
+
+**Intervalos.** `PredictionIntervals` de mlforecast con 3 ventanas quedó muy corto: cobertura 65,7 % (nivel 80) y 70,7 % (nivel 90). Calibra por serie con 3 puntos, así que el cuantil es poco más que el máximo de 3 errores. Lo reemplacé por conformal split propio (`pic.forecasting.conformal`): el score es |log(y / yhat)|, la calibración se agrupa por horizonte entre todas las series, y cada origen usa solo residuales de orígenes anteriores con precio objetivo ya conocido (`ds <= cutoff`). El test lo comprueba alterando el target futuro.
+El primer origen no tiene con qué calibrarse y queda fuera; los 5 modelos se comparan sobre los mismos 11 orígenes restantes (135.576 pronósticos):
+
+| Modelo | MASE | CRPS aprox. (CLP) | Cobertura 80 % | Cobertura 90 % |
+|---|---|---|---|---|
+| Naive | 1,818 | 146,6 | 80,3 % | 90,1 % |
+| SeasonalNaive | 3,517 | 242,9 | 79,6 % | 88,6 % |
+| AutoETS | 1,712 | 131,4 | 79,7 % | 89,8 % |
+| AutoARIMA | 1,690 | 129,1 | 79,8 % | 89,8 % |
+| **LightGBM global** | **1,647** | **125,6** | 79,8 % | 89,8 % |
+
+La cobertura queda dentro de ±3 pp del nominal en todos. El conformal pooled corrige también los intervalos de AutoARIMA (de 75,7 % a 79,8 % en el nivel 80).
+Límite: la mejora del global sobre AutoARIMA es chica (2,6 % en MASE, 2,7 % en CRPS). El tuning y el análisis por segmento (días 4 y 5) siguen más abajo.
+
+
+## Modelo global LightGBM (Fase 7, días 4 y 5)
+
+**Tuning (día 4).** Optuna, 30 trials (20 min) sobre ventanas previas al backtest final, truncadas en 2025-11-24, así que ningún trial ve los orígenes de evaluación. Espacio: `num_leaves`, `learning_rate`, `n_estimators`, `min_child_samples`, `subsample`, `colsample_bytree`, `reg_lambda`. En las ventanas de tuning el mejor trial baja el MASE de 1,568 a 1,554 (0,9 %). Parámetros en `data/interim/best_params.json`, corrida en MLflow (`scripts/tune_global.py`).
+**La mejora no se traslada al backtest final:** con los 12 orígenes, MASE 1,642 tuneado contra 1,644 por defecto; con los 11 orígenes con intervalo, 1,646 contra 1,647, y el mismo CRPS (125,58 contra 125,59). Diferencia dentro del ruido: el tuning no aporta, y se reporta así. El modelo por defecto ya estaba cerca del óptimo de este espacio.
+
+**Comparación por segmento (día 5)** (`scripts/compare_segments.py`, 11 orígenes, 135.576 pronósticos, MASE medio por serie):
+
+| % de series donde LightGBM gana a | Naive | SeasonalNaive | AutoETS | AutoARIMA |
+|---|---|---|---|---|
+| Todas (1.614) | 78,0 % | **94,5 %** | 58,2 % | 50,9 % |
+
+| Grupo | Series | LightGBM | AutoARIMA | % series que gana a AutoARIMA |
+|---|---|---|---|---|
+| Frutas | 152 | **1,511** | 1,812 | 82,2 % |
+| Lácteos, huevos, margarinas | 157 | **2,100** | 2,247 | 65,0 % |
+| Hortalizas | 406 | **1,760** | 1,812 | 53,9 % |
+| Carne de cerdo, ave, cordero | 170 | **1,388** | 1,399 | 50,0 % |
+| Carne bovina | 410 | 1,420 | **1,410** | 39,3 % |
+| Pan | 88 | 1,450 | **1,417** | 35,2 % |
+| Abarrotes y otros | 231 | 1,888 | **1,833** | 42,4 % |
+
+- **Por horizonte** el global parte empatado en h = 1 (1,247 contra 1,248) y la ventaja crece: en h = 8 es 1,936 contra 2,049 (5,5 % mejor).
+- **Por canal** gana en feria libre (1,860 contra 2,057), mercado minorista (2,462 contra 2,677) y carnicería; pierde en mercado mayorista (3,732 contra 3,563) y queda empatado en supermercado y panadería.
+- **Dónde está la ganancia:** frutas, donde el precio mayorista rezagado y el calendario aportan información que una serie sola no tiene. En grupos de precio estable (pan, abarrotes, carne bovina) AutoARIMA es igual o ligeramente mejor.
+
+**Criterio de champion** (`docs/adr/003-champion-modelo-global.md`): LightGBM global con parámetros tuneados.

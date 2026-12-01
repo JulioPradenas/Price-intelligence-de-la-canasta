@@ -1,0 +1,70 @@
+name: pic_dbt
+version: "0.1.0"
+config-version: 2
+profile: pic_dbt
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: target
+clean-targets: [target, dbt_packages]
+
+seeds:
+  pic_dbt:
+    +schema: silver
+    kvi:
+      +column_types:
+        codigo_producto_ipc: varchar
+    ponderadores_ipc:
+      +column_types:
+        codigo_producto: varchar
+        codigo_subclase: varchar
+        codigo_clase: varchar
+        codigo_grupo: varchar
+    cruce_productos:
+      +column_types:
+        producto_consumidor: varchar
+        producto_mayorista: varchar
+        variedad: varchar
+        calidad: varchar
+        unidad_consumidor: varchar
+        unidad_mayorista: varchar
+        unidad_base: varchar
+        factor_a_base: double
+        fuente_factor: varchar
+        confianza: varchar
+        filas_mayorista: bigint
+        participacion_mayorista: double
+        semanas_validadas: bigint
+        ratio_p50: double
+        nota: varchar
+    feriados_chile:
+      +column_types:
+        fecha: date
+        nombre: varchar
+        es_dia_semana: boolean
+    unidades:
+      +column_types:
+        unidad: varchar
+        unidad_base: varchar
+        factor_a_base: double
+        factor_exacto: boolean
+        en_consumidor: boolean
+        en_mayorista: boolean
+    mapa_odepa_ipc:
+      +column_types:
+        codigo_producto_ipc: varchar
+        nota: varchar
+
+models:
+  pic_dbt:
+    staging:
+      +materialized: view
+      +schema: silver
+    silver:
+      +materialized: table
+      +schema: silver
+    gold:
+      +materialized: table
+      +schema: gold

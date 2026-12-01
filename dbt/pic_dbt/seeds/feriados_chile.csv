@@ -1,0 +1,321 @@
+fecha,nombre,es_dia_semana
+2008-01-01,Año Nuevo,True
+2008-03-21,Viernes Santo,True
+2008-03-22,Sábado Santo,False
+2008-05-01,Día Nacional del Trabajo,True
+2008-05-21,Día de las Glorias Navales,True
+2008-06-29,San Pedro y San Pablo,False
+2008-07-16,Virgen del Carmen,True
+2008-08-15,Asunción de la Virgen,True
+2008-09-18,Día de la Independencia,True
+2008-09-19,Día de las Glorias del Ejército,True
+2008-10-12,Día del Encuentro de dos Mundos,False
+2008-10-31,Día Nacional de las Iglesias Evangélicas y Protestantes,True
+2008-11-01,Día de Todos los Santos,False
+2008-12-08,La Inmaculada Concepción,True
+2008-12-25,Navidad,True
+2009-01-01,Año Nuevo,True
+2009-04-10,Viernes Santo,True
+2009-04-11,Sábado Santo,False
+2009-05-01,Día Nacional del Trabajo,True
+2009-05-21,Día de las Glorias Navales,True
+2009-06-29,San Pedro y San Pablo,True
+2009-07-16,Virgen del Carmen,True
+2009-08-15,Asunción de la Virgen,False
+2009-09-18,Día de la Independencia,True
+2009-09-19,Día de las Glorias del Ejército,False
+2009-10-12,Día del Encuentro de dos Mundos,True
+2009-10-31,Día Nacional de las Iglesias Evangélicas y Protestantes,False
+2009-11-01,Día de Todos los Santos,False
+2009-12-08,La Inmaculada Concepción,True
+2009-12-25,Navidad,True
+2010-01-01,Año Nuevo,True
+2010-04-02,Viernes Santo,True
+2010-04-03,Sábado Santo,False
+2010-05-01,Día Nacional del Trabajo,False
+2010-05-21,Día de las Glorias Navales,True
+2010-06-28,San Pedro y San Pablo,True
+2010-07-16,Virgen del Carmen,True
+2010-08-15,Asunción de la Virgen,False
+2010-09-17,Feriado nacional,True
+2010-09-18,Día de la Independencia,False
+2010-09-19,Día de las Glorias del Ejército,False
+2010-09-20,Feriado nacional,True
+2010-10-11,Día del Encuentro de dos Mundos,True
+2010-10-31,Día Nacional de las Iglesias Evangélicas y Protestantes,False
+2010-11-01,Día de Todos los Santos,True
+2010-12-08,La Inmaculada Concepción,True
+2010-12-25,Navidad,False
+2011-01-01,Año Nuevo,False
+2011-04-22,Viernes Santo,True
+2011-04-23,Sábado Santo,False
+2011-05-01,Día Nacional del Trabajo,False
+2011-05-21,Día de las Glorias Navales,False
+2011-06-27,San Pedro y San Pablo,True
+2011-07-16,Virgen del Carmen,False
+2011-08-15,Asunción de la Virgen,True
+2011-09-18,Día de la Independencia,False
+2011-09-19,Día de las Glorias del Ejército,True
+2011-10-10,Día del Encuentro de dos Mundos,True
+2011-10-31,Día Nacional de las Iglesias Evangélicas y Protestantes,True
+2011-11-01,Día de Todos los Santos,True
+2011-12-08,La Inmaculada Concepción,True
+2011-12-25,Navidad,False
+2012-01-01,Año Nuevo,False
+2012-04-06,Viernes Santo,True
+2012-04-07,Sábado Santo,False
+2012-05-01,Día Nacional del Trabajo,True
+2012-05-21,Día de las Glorias Navales,True
+2012-07-02,San Pedro y San Pablo,True
+2012-07-16,Virgen del Carmen,True
+2012-08-15,Asunción de la Virgen,True
+2012-09-17,Fiestas Patrias,True
+2012-09-18,Día de la Independencia,True
+2012-09-19,Día de las Glorias del Ejército,True
+2012-10-15,Día del Encuentro de dos Mundos,True
+2012-11-01,Día de Todos los Santos,True
+2012-11-02,Día Nacional de las Iglesias Evangélicas y Protestantes,True
+2012-12-08,La Inmaculada Concepción,False
+2012-12-25,Navidad,True
+2013-01-01,Año Nuevo,True
+2013-03-29,Viernes Santo,True
+2013-03-30,Sábado Santo,False
+2013-05-01,Día Nacional del Trabajo,True
+2013-05-21,Día de las Glorias Navales,True
+2013-06-29,San Pedro y San Pablo,False
+2013-07-16,Virgen del Carmen,True
+2013-08-15,Asunción de la Virgen,True
+2013-09-18,Día de la Independencia,True
+2013-09-19,Día de las Glorias del Ejército,True
+2013-09-20,Fiestas Patrias,True
+2013-10-12,Día del Encuentro de dos Mundos,False
+2013-10-31,Día Nacional de las Iglesias Evangélicas y Protestantes,True
+2013-11-01,Día de Todos los Santos,True
+2013-12-08,La Inmaculada Concepción,False
+2013-12-25,Navidad,True
+2014-01-01,Año Nuevo,True
+2014-04-18,Viernes Santo,True
+2014-04-19,Sábado Santo,False
+2014-05-01,Día Nacional del Trabajo,True
+2014-05-21,Día de las Glorias Navales,True
+2014-06-29,San Pedro y San Pablo,False
+2014-07-16,Virgen del Carmen,True
+2014-08-15,Asunción de la Virgen,True
+2014-09-18,Día de la Independencia,True
+2014-09-19,Día de las Glorias del Ejército,True
+2014-10-12,Día del Encuentro de dos Mundos,False
+2014-10-31,Día Nacional de las Iglesias Evangélicas y Protestantes,True
+2014-11-01,Día de Todos los Santos,False
+2014-12-08,La Inmaculada Concepción,True
+2014-12-25,Navidad,True
+2015-01-01,Año Nuevo,True
+2015-04-03,Viernes Santo,True
+2015-04-04,Sábado Santo,False
+2015-05-01,Día Nacional del Trabajo,True
+2015-05-21,Día de las Glorias Navales,True
+2015-06-29,San Pedro y San Pablo,True
+2015-07-16,Virgen del Carmen,True
+2015-08-15,Asunción de la Virgen,False
+2015-09-18,Día de la Independencia,True
+2015-09-19,Día de las Glorias del Ejército,False
+2015-10-12,Día del Encuentro de dos Mundos,True
+2015-10-31,Día Nacional de las Iglesias Evangélicas y Protestantes,False
+2015-11-01,Día de Todos los Santos,False
+2015-12-08,La Inmaculada Concepción,True
+2015-12-25,Navidad,True
+2016-01-01,Año Nuevo,True
+2016-03-25,Viernes Santo,True
+2016-03-26,Sábado Santo,False
+2016-05-01,Día Nacional del Trabajo,False
+2016-05-21,Día de las Glorias Navales,False
+2016-06-27,San Pedro y San Pablo,True
+2016-07-16,Virgen del Carmen,False
+2016-08-15,Asunción de la Virgen,True
+2016-09-18,Día de la Independencia,False
+2016-09-19,Día de las Glorias del Ejército,True
+2016-10-10,Día del Encuentro de dos Mundos,True
+2016-10-31,Día Nacional de las Iglesias Evangélicas y Protestantes,True
+2016-11-01,Día de Todos los Santos,True
+2016-12-08,La Inmaculada Concepción,True
+2016-12-25,Navidad,False
+2017-01-01,Año Nuevo,False
+2017-01-02,Feriado nacional,True
+2017-04-14,Viernes Santo,True
+2017-04-15,Sábado Santo,False
+2017-04-19,Censo Nacional de Población y Vivienda,True
+2017-05-01,Día Nacional del Trabajo,True
+2017-05-21,Día de las Glorias Navales,False
+2017-06-26,San Pedro y San Pablo,True
+2017-07-16,Virgen del Carmen,False
+2017-08-15,Asunción de la Virgen,True
+2017-09-18,Día de la Independencia,True
+2017-09-19,Día de las Glorias del Ejército,True
+2017-10-09,Día del Encuentro de dos Mundos,True
+2017-10-27,Día Nacional de las Iglesias Evangélicas y Protestantes,True
+2017-11-01,Día de Todos los Santos,True
+2017-12-08,La Inmaculada Concepción,True
+2017-12-25,Navidad,True
+2018-01-01,Año Nuevo,True
+2018-03-30,Viernes Santo,True
+2018-03-31,Sábado Santo,False
+2018-05-01,Día Nacional del Trabajo,True
+2018-05-21,Día de las Glorias Navales,True
+2018-07-02,San Pedro y San Pablo,True
+2018-07-16,Virgen del Carmen,True
+2018-08-15,Asunción de la Virgen,True
+2018-09-17,Fiestas Patrias,True
+2018-09-18,Día de la Independencia,True
+2018-09-19,Día de las Glorias del Ejército,True
+2018-10-15,Día del Encuentro de dos Mundos,True
+2018-11-01,Día de Todos los Santos,True
+2018-11-02,Día Nacional de las Iglesias Evangélicas y Protestantes,True
+2018-12-08,La Inmaculada Concepción,False
+2018-12-25,Navidad,True
+2019-01-01,Año Nuevo,True
+2019-04-19,Viernes Santo,True
+2019-04-20,Sábado Santo,False
+2019-05-01,Día Nacional del Trabajo,True
+2019-05-21,Día de las Glorias Navales,True
+2019-06-29,San Pedro y San Pablo,False
+2019-07-16,Virgen del Carmen,True
+2019-08-15,Asunción de la Virgen,True
+2019-09-18,Día de la Independencia,True
+2019-09-19,Día de las Glorias del Ejército,True
+2019-09-20,Fiestas Patrias,True
+2019-10-12,Día del Encuentro de dos Mundos,False
+2019-10-31,Día Nacional de las Iglesias Evangélicas y Protestantes,True
+2019-11-01,Día de Todos los Santos,True
+2019-12-08,La Inmaculada Concepción,False
+2019-12-25,Navidad,True
+2020-01-01,Año Nuevo,True
+2020-04-10,Viernes Santo,True
+2020-04-11,Sábado Santo,False
+2020-05-01,Día Nacional del Trabajo,True
+2020-05-21,Día de las Glorias Navales,True
+2020-06-29,San Pedro y San Pablo,True
+2020-07-16,Virgen del Carmen,True
+2020-08-15,Asunción de la Virgen,False
+2020-09-18,Día de la Independencia,True
+2020-09-19,Día de las Glorias del Ejército,False
+2020-10-12,Día del Encuentro de dos Mundos,True
+2020-10-31,Día Nacional de las Iglesias Evangélicas y Protestantes,False
+2020-11-01,Día de Todos los Santos,False
+2020-12-08,La Inmaculada Concepción,True
+2020-12-25,Navidad,True
+2021-01-01,Año Nuevo,True
+2021-04-02,Viernes Santo,True
+2021-04-03,Sábado Santo,False
+2021-05-01,Día Nacional del Trabajo,False
+2021-05-21,Día de las Glorias Navales,True
+2021-06-21,Día Nacional de los Pueblos Indígenas,True
+2021-06-28,San Pedro y San Pablo,True
+2021-07-16,Virgen del Carmen,True
+2021-08-15,Asunción de la Virgen,False
+2021-09-17,Fiestas Patrias,True
+2021-09-18,Día de la Independencia,False
+2021-09-19,Día de las Glorias del Ejército,False
+2021-10-11,Día del Encuentro de dos Mundos,True
+2021-10-31,Día Nacional de las Iglesias Evangélicas y Protestantes,False
+2021-11-01,Día de Todos los Santos,True
+2021-12-08,La Inmaculada Concepción,True
+2021-12-25,Navidad,False
+2022-01-01,Año Nuevo,False
+2022-04-15,Viernes Santo,True
+2022-04-16,Sábado Santo,False
+2022-05-01,Día Nacional del Trabajo,False
+2022-05-21,Día de las Glorias Navales,False
+2022-06-21,Día Nacional de los Pueblos Indígenas,True
+2022-06-27,San Pedro y San Pablo,True
+2022-07-16,Virgen del Carmen,False
+2022-08-15,Asunción de la Virgen,True
+2022-09-16,Feriado nacional,True
+2022-09-18,Día de la Independencia,False
+2022-09-19,Día de las Glorias del Ejército,True
+2022-10-10,Día del Encuentro de dos Mundos,True
+2022-10-31,Día Nacional de las Iglesias Evangélicas y Protestantes,True
+2022-11-01,Día de Todos los Santos,True
+2022-12-08,La Inmaculada Concepción,True
+2022-12-25,Navidad,False
+2023-01-01,Año Nuevo,False
+2023-01-02,Feriado nacional,True
+2023-04-07,Viernes Santo,True
+2023-04-08,Sábado Santo,False
+2023-05-01,Día Nacional del Trabajo,True
+2023-05-21,Día de las Glorias Navales,False
+2023-06-21,Día Nacional de los Pueblos Indígenas,True
+2023-06-26,San Pedro y San Pablo,True
+2023-07-16,Virgen del Carmen,False
+2023-08-15,Asunción de la Virgen,True
+2023-09-18,Día de la Independencia,True
+2023-09-19,Día de las Glorias del Ejército,True
+2023-10-09,Día del Encuentro de dos Mundos,True
+2023-10-27,Día Nacional de las Iglesias Evangélicas y Protestantes,True
+2023-11-01,Día de Todos los Santos,True
+2023-12-08,La Inmaculada Concepción,True
+2023-12-25,Navidad,True
+2024-01-01,Año Nuevo,True
+2024-03-29,Viernes Santo,True
+2024-03-30,Sábado Santo,False
+2024-05-01,Día Nacional del Trabajo,True
+2024-05-21,Día de las Glorias Navales,True
+2024-06-20,Día Nacional de los Pueblos Indígenas,True
+2024-06-29,San Pedro y San Pablo,False
+2024-07-16,Virgen del Carmen,True
+2024-08-15,Asunción de la Virgen,True
+2024-09-18,Día de la Independencia,True
+2024-09-19,Día de las Glorias del Ejército,True
+2024-09-20,Fiestas Patrias,True
+2024-10-12,Día del Encuentro de dos Mundos,False
+2024-10-31,Día Nacional de las Iglesias Evangélicas y Protestantes,True
+2024-11-01,Día de Todos los Santos,True
+2024-12-08,La Inmaculada Concepción,False
+2024-12-25,Navidad,True
+2025-01-01,Año Nuevo,True
+2025-04-18,Viernes Santo,True
+2025-04-19,Sábado Santo,False
+2025-05-01,Día Nacional del Trabajo,True
+2025-05-21,Día de las Glorias Navales,True
+2025-06-20,Día Nacional de los Pueblos Indígenas,True
+2025-06-29,San Pedro y San Pablo,False
+2025-07-16,Virgen del Carmen,True
+2025-08-15,Asunción de la Virgen,True
+2025-09-18,Día de la Independencia,True
+2025-09-19,Día de las Glorias del Ejército,True
+2025-10-12,Día del Encuentro de dos Mundos,False
+2025-10-31,Día Nacional de las Iglesias Evangélicas y Protestantes,True
+2025-11-01,Día de Todos los Santos,False
+2025-12-08,La Inmaculada Concepción,True
+2025-12-25,Navidad,True
+2026-01-01,Año Nuevo,True
+2026-04-03,Viernes Santo,True
+2026-04-04,Sábado Santo,False
+2026-05-01,Día Nacional del Trabajo,True
+2026-05-21,Día de las Glorias Navales,True
+2026-06-21,Día Nacional de los Pueblos Indígenas,False
+2026-06-29,San Pedro y San Pablo,True
+2026-07-16,Virgen del Carmen,True
+2026-08-15,Asunción de la Virgen,False
+2026-09-18,Día de la Independencia,True
+2026-09-19,Día de las Glorias del Ejército,False
+2026-10-12,Día del Encuentro de dos Mundos,True
+2026-10-31,Día Nacional de las Iglesias Evangélicas y Protestantes,False
+2026-11-01,Día de Todos los Santos,False
+2026-12-08,La Inmaculada Concepción,True
+2026-12-25,Navidad,True
+2027-01-01,Año Nuevo,True
+2027-03-26,Viernes Santo,True
+2027-03-27,Sábado Santo,False
+2027-05-01,Día Nacional del Trabajo,False
+2027-05-21,Día de las Glorias Navales,True
+2027-06-21,Día Nacional de los Pueblos Indígenas,True
+2027-06-28,San Pedro y San Pablo,True
+2027-07-16,Virgen del Carmen,True
+2027-08-15,Asunción de la Virgen,False
+2027-09-17,Fiestas Patrias,True
+2027-09-18,Día de la Independencia,False
+2027-09-19,Día de las Glorias del Ejército,False
+2027-10-11,Día del Encuentro de dos Mundos,True
+2027-10-31,Día Nacional de las Iglesias Evangélicas y Protestantes,False
+2027-11-01,Día de Todos los Santos,True
+2027-12-08,La Inmaculada Concepción,True
+2027-12-25,Navidad,False

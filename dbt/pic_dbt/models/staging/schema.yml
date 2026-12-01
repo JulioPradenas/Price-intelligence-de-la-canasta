@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: stg_odepa_consumidor
+    description: Precios semanales al consumidor con tipos, nombres normalizados, semana ISO y precio en unidad base (kg, unidad o litro).
+    columns:
+      - name: semana_inicio
+        tests: [not_null]
+      - name: region_id
+        tests: [not_null]
+      - name: tipo_punto
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [Carnicería, Feria libre, Mercado Mayorista, Mercado Minorista, Panadería, Supermercado, Supermercado en Línea]
+      - name: producto
+        tests: [not_null]
+      - name: precio_promedio
+        tests: [not_null]
+
+  - name: stg_odepa_mayorista
+    description: Precios diarios mayoristas de frutas y hortalizas, tipados, con unidad base (kg o unidad) cuando la unidad declara cantidad.
+    columns:
+      - name: fecha
+        tests: [not_null]
+      - name: producto
+        tests: [not_null]
+      - name: precio_promedio
+        tests: [not_null]

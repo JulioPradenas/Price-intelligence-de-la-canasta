@@ -1,0 +1,244 @@
+unidad,unidad_base,factor_a_base,factor_exacto,en_consumidor,en_mayorista
+$/Caja de 1 Litro,litro,1.0,True,True,False
+$/atado,,,,False,True
+"$/atado 0,5 a 1 kilo",kg,0.75,False,False,True
+"$/atado 1 a 1,5 kilos",kg,1.25,False,False,True
+"$/atado 1,5 a 2 kilos",kg,1.75,False,False,True
+"$/atado 2,5 a 3 kilos",kg,2.75,False,False,True
+$/atado 300 a 500 gramos,kg,0.4,False,False,True
+$/atado 4 unidades,unidad,4.0,True,False,True
+$/atado 7 kilos,kg,7.0,True,False,True
+$/bandeja 10 kilos,kg,10.0,True,False,True
+$/bandeja 10 kilos empedrada,kg,10.0,True,False,True
+$/bandeja 10 kilos granel,kg,10.0,True,False,True
+$/bandeja 11 kilos,kg,11.0,True,False,True
+$/bandeja 12 canastillos 125 gramos,kg,1.5,False,False,True
+$/bandeja 12 canastillos 170 gramos,kg,2.04,False,False,True
+$/bandeja 12 kilos,kg,12.0,True,False,True
+$/bandeja 12 unidades,unidad,12.0,True,True,True
+$/bandeja 13 kilos,kg,13.0,True,False,True
+$/bandeja 15 kilos,kg,15.0,True,False,True
+$/bandeja 15 kilos empedrada,kg,15.0,True,False,True
+$/bandeja 15 kilos granel,kg,15.0,True,False,True
+$/bandeja 18 kilos,kg,18.0,True,False,True
+$/bandeja 18 kilos empedrada,kg,18.0,True,False,True
+$/bandeja 18 kilos granel,kg,18.0,True,False,True
+$/bandeja 2 kilos,kg,2.0,True,False,True
+$/bandeja 2 kilos granel,kg,2.0,True,False,True
+"$/bandeja 2,5 kilos",kg,2.5,True,False,True
+$/bandeja 20 kilos,kg,20.0,True,False,True
+$/bandeja 20 unidades,unidad,20.0,True,True,False
+$/bandeja 3 kilos,kg,3.0,True,False,True
+$/bandeja 3 kilos embalada,kg,3.0,True,False,True
+$/bandeja 30 unidades,unidad,30.0,True,True,False
+$/bandeja 4 kilos,kg,4.0,True,False,True
+$/bandeja 4 kilos embalada,kg,4.0,True,False,True
+"$/bandeja 4,5 kilos",kg,4.5,True,False,True
+$/bandeja 5 kilos,kg,5.0,True,False,True
+$/bandeja 5 kilos empedrada,kg,5.0,True,False,True
+$/bandeja 6 kilos,kg,6.0,True,False,True
+$/bandeja 6 kilos empredada,kg,6.0,True,False,True
+$/bandeja 6 kilos granel,kg,6.0,True,False,True
+$/bandeja 7 kilos,kg,7.0,True,False,True
+$/bandeja 7 kilos embalada,kg,7.0,True,False,True
+$/bandeja 8 kilos,kg,8.0,True,False,True
+$/bandeja 8 kilos embalado,kg,8.0,True,False,True
+$/bandeja 8 kilos empedrada,kg,8.0,True,False,True
+$/bandeja 8 kilos granel,kg,8.0,True,False,True
+$/bandeja 9 kilos,kg,9.0,True,False,True
+$/bandeja 9 kilos embalada,kg,9.0,True,False,True
+$/bandeja 9 kilos empedrada,kg,9.0,True,False,True
+$/bins (350 kilos),kg,350.0,True,False,True
+$/bins (400 kilos),kg,400.0,True,False,True
+$/bins (420 kilos),kg,420.0,True,False,True
+$/bins (430 kilos),kg,430.0,True,False,True
+$/bins (450 kilos),kg,450.0,True,False,True
+$/bins (500 kilos),kg,500.0,True,False,True
+$/bolsa 1 kilo,kg,1.0,True,True,False
+$/bolsa 800 grs,kg,0.8,True,True,False
+$/botella 900 ml,litro,0.9,True,True,False
+$/caja 10 kilos,kg,10.0,True,False,True
+$/caja 10 kilos empedrada,kg,10.0,True,False,True
+$/caja 10 kilos granel,kg,10.0,True,False,True
+$/caja 10 unidades,unidad,10.0,True,False,True
+$/caja 100 unidades,unidad,100.0,True,True,True
+$/caja 11 kilos,kg,11.0,True,False,True
+$/caja 110 unidades,unidad,110.0,True,False,True
+$/caja 12 kilos,kg,12.0,True,False,True
+$/caja 12 kilos embalada,kg,12.0,True,False,True
+$/caja 12 kilos empedrada,kg,12.0,True,False,True
+$/caja 12 kilos granel,kg,12.0,True,False,True
+$/caja 12 unidades,unidad,12.0,True,False,True
+$/caja 120 unidades,unidad,120.0,True,False,True
+$/caja 13 kilos,kg,13.0,True,False,True
+$/caja 13 kilos empedrada,kg,13.0,True,False,True
+$/caja 13 kilos granel,kg,13.0,True,False,True
+$/caja 14 kilos,kg,14.0,True,False,True
+$/caja 14 kilos empedrada,kg,14.0,True,False,True
+$/caja 14 kilos granel,kg,14.0,True,False,True
+$/caja 14 unidades,unidad,14.0,True,False,True
+$/caja 15 kilos,kg,15.0,True,False,True
+$/caja 15 kilos embalada,kg,15.0,True,False,True
+$/caja 15 kilos empedrada,kg,15.0,True,False,True
+$/caja 15 kilos granel,kg,15.0,True,False,True
+$/caja 15 unidades,unidad,15.0,True,False,True
+$/caja 150 unidades,unidad,150.0,True,False,True
+$/caja 16 kilos,kg,16.0,True,False,True
+$/caja 16 kilos empedrada,kg,16.0,True,False,True
+$/caja 16 kilos granel,kg,16.0,True,False,True
+$/caja 16 unidades,unidad,16.0,True,False,True
+$/caja 17 kilos,kg,17.0,True,False,True
+$/caja 17 kilos empedrada,kg,17.0,True,False,True
+$/caja 18 kilos,kg,18.0,True,False,True
+$/caja 18 kilos embalada,kg,18.0,True,False,True
+$/caja 18 kilos empedrada,kg,18.0,True,False,True
+$/caja 18 kilos granel,kg,18.0,True,False,True
+$/caja 18 kilos importada,kg,18.0,True,False,True
+$/caja 18 unidades,unidad,18.0,True,False,True
+$/caja 180 unidades,unidad,180.0,True,True,False
+$/caja 20 docenas,unidad,240.0,True,False,True
+$/caja 20 kilos,kg,20.0,True,False,True
+$/caja 20 kilos empedrada,kg,20.0,True,False,True
+$/caja 20 kilos granel,kg,20.0,True,False,True
+$/caja 20 unidades,unidad,20.0,True,False,True
+$/caja 22 kilos,kg,22.0,True,False,True
+$/caja 23 kilos,kg,23.0,True,False,True
+$/caja 24 kilos,kg,24.0,True,False,True
+$/caja 24 unidades,unidad,24.0,True,False,True
+$/caja 25 kilos,kg,25.0,True,False,True
+$/caja 25 kilos granel,kg,25.0,True,False,True
+$/caja 25 unidades,unidad,25.0,True,False,True
+$/caja 28 kilos,kg,28.0,True,False,True
+$/caja 30 kilos,kg,30.0,True,False,True
+$/caja 30 unidades,unidad,30.0,True,False,True
+$/caja 32 unidades,unidad,32.0,True,False,True
+$/caja 35 unidades,unidad,35.0,True,False,True
+$/caja 36 atados,,,,False,True
+$/caja 36 unidades,unidad,36.0,True,False,True
+$/caja 4 kilos,kg,4.0,True,False,True
+$/caja 40 atados,,,,False,True
+$/caja 40 unidades,unidad,40.0,True,False,True
+$/caja 5 kilos,kg,5.0,True,False,True
+$/caja 5 unidades,unidad,5.0,True,False,True
+$/caja 50 paquetes,,,,False,True
+$/caja 50 unidades,unidad,50.0,True,False,True
+$/caja 6 unidades,unidad,6.0,True,False,True
+$/caja 60 unidades,unidad,60.0,True,False,True
+$/caja 7 kilos,kg,7.0,True,False,True
+$/caja 7 unidades,unidad,7.0,True,False,True
+$/caja 70 unidades,unidad,70.0,True,False,True
+$/caja 8 kilos,kg,8.0,True,False,True
+$/caja 8 kilos empedrada,kg,8.0,True,False,True
+$/caja 8 kilos granel,kg,8.0,True,False,True
+$/caja 8 unidades,unidad,8.0,True,False,True
+$/caja 80 unidades,unidad,80.0,True,False,True
+$/caja 9 kilos,kg,9.0,True,False,True
+$/caja 9 unidades,unidad,9.0,True,False,True
+$/caja 90 unidades,unidad,90.0,True,False,True
+$/cien,unidad,100.0,True,False,True
+$/cien (a granel),unidad,100.0,True,False,True
+$/cien en rama (volumen en unidades),unidad,100.0,True,False,True
+$/cien matas,unidad,100.0,True,False,True
+$/cien unidades (volumen en unidades),unidad,100.0,True,False,True
+$/cuna 10 kilos,kg,10.0,True,False,True
+$/docena,unidad,12.0,True,False,True
+$/docena de 1 kilo,kg,1.0,True,False,True
+$/docena de 3 kilos,kg,3.0,True,False,True
+$/docena de atados,,,,False,True
+$/docena de atados (1 kilo),kg,1.0,True,False,True
+$/docena de atados (12 kilos),kg,12.0,True,False,True
+$/docena de atados (2 kilos),kg,2.0,True,False,True
+$/docena de atados (3 kilos),kg,3.0,True,False,True
+$/docena de atados (4 kilos),kg,4.0,True,False,True
+$/docena de atados (6 kilos),kg,6.0,True,False,True
+$/docena de matas,unidad,12.0,True,False,True
+$/docena de paquetes,,,,False,True
+$/docena de paquetes 5 unidades,unidad,5.0,True,False,True
+$/envase 1 kilo,kg,1.0,True,True,True
+$/envase 125 gramos,kg,0.125,True,True,False
+$/envase 20 kilos,kg,20.0,True,False,True
+$/envase 400 gramos,kg,0.4,True,True,False
+$/envase 50 kilos,kg,50.0,True,False,True
+$/kg caja 18 Kgs. Importado,kg,1.0,True,False,True
+$/kilo,kg,1.0,True,True,True
+$/kilo (en bandeja de 10 kilos),kg,1.0,True,False,True
+$/kilo (en bandeja de 18 kilos),kg,1.0,True,False,True
+$/kilo (en bins de 350 kilos),kg,1.0,True,False,True
+$/kilo (en bins de 400 kilos),kg,1.0,True,False,True
+$/kilo (en bins de 450 kilos),kg,1.0,True,False,True
+$/kilo (en caja de 10 kilos ),kg,1.0,True,False,True
+$/kilo (en caja de 14 kilos),kg,1.0,True,False,True
+$/kilo (en caja de 15 kilos),kg,1.0,True,False,True
+$/kilo (en caja de 16 kilos),kg,1.0,True,False,True
+$/kilo (en caja de 17 kilos),kg,1.0,True,False,True
+$/kilo (en caja de 18 kilos),kg,1.0,True,False,True
+$/kilo (en caja de 20 kilos),kg,1.0,True,False,True
+$/kilo (en caja de 20 kilos) importada,kg,1.0,True,False,True
+$/kilo (en caja de 8 kilos ),kg,1.0,True,False,True
+$/kilo (en envase de 1 kilo),kg,1.0,True,True,False
+$/kilo (en malla de 15 kilos),kg,1.0,True,False,True
+$/kilo (en malla de 18 kilos),kg,1.0,True,False,True
+$/kilo (en malla de 20 kilos),kg,1.0,True,False,True
+$/kilo (en saco de 25 kilos),kg,1.0,True,True,False
+$/kilo (en saco de 5 kilos),kg,1.0,True,True,False
+$/kilo (en saco de 50 kilos),kg,1.0,True,True,False
+$/kilo (volumen en unidades),kg,1.0,True,False,True
+$/litro,litro,1.0,True,True,False
+$/malla 10 kilos,kg,10.0,True,False,True
+$/malla 100 unidades,unidad,100.0,True,False,True
+$/malla 13 kilos,kg,13.0,True,False,True
+$/malla 14 kilos,kg,14.0,True,False,True
+$/malla 15 kilos,kg,15.0,True,False,True
+$/malla 16 kilos,kg,16.0,True,False,True
+$/malla 17 kilos,kg,17.0,True,False,True
+$/malla 18 kilos,kg,18.0,True,False,True
+$/malla 20 kilos,kg,20.0,True,False,True
+$/malla 20 unidades,unidad,20.0,True,False,True
+$/malla 22 kilos,kg,22.0,True,False,True
+$/malla 25 kilos,kg,25.0,True,False,True
+$/malla 30 kilos,kg,30.0,True,False,True
+$/malla 30 unidades,unidad,30.0,True,False,True
+$/malla 35 unidades,unidad,35.0,True,False,True
+$/malla 40 kilos,kg,40.0,True,False,True
+$/malla 50 kilos,kg,50.0,True,False,True
+$/malla 50 unidades,unidad,50.0,True,False,True
+$/malla 60 unidades,unidad,60.0,True,False,True
+$/malla 70 unidades,unidad,70.0,True,False,True
+$/media docena de atados,,,,False,True
+$/media docena de matas,unidad,6.0,True,False,True
+$/mil (volumen en unidades),unidad,1000.0,True,False,True
+$/mil en rama,unidad,1000.0,True,False,True
+$/pan de 250 gramos,kg,0.25,True,True,False
+$/paquete,,,,False,True
+"$/paquete 1 a 1,5 kilos",kg,1.25,False,False,True
+"$/paquete 1,5 a 2 kilos",kg,1.75,False,False,True
+$/paquete 10 unidades (volumen en unidades),unidad,10.0,True,False,True
+"$/paquete 2 a 2,5 kilos",kg,2.25,False,False,True
+$/paquete 2 kilos,kg,2.0,True,False,True
+$/paquete 20 unidades,unidad,20.0,True,False,True
+$/paquete 20 unidades (volumen en unidades),unidad,20.0,True,False,True
+$/paquete 3 unidades,unidad,3.0,True,False,True
+$/paquete 30 unidades,unidad,30.0,True,False,True
+$/paquete 36 unidades,unidad,36.0,True,False,True
+$/paquete 4 unidades,unidad,4.0,True,False,True
+$/paquete 5 unidades,unidad,5.0,True,False,True
+$/paquete 6 unidades,unidad,6.0,True,False,True
+$/pote 500 gramos,kg,0.5,True,True,False
+$/quintal de 30 kilos,kg,30.0,True,False,True
+$/saco 100 unidades,unidad,100.0,True,False,True
+$/saco 150 unidades,unidad,150.0,True,False,True
+$/saco 16 kilos,kg,16.0,True,False,True
+$/saco 20 kilos,kg,20.0,True,False,True
+$/saco 200 unidades,unidad,200.0,True,False,True
+$/saco 25 kilos,kg,25.0,True,False,True
+$/saco 30 kilos,kg,30.0,True,False,True
+$/saco 35 kilos,kg,35.0,True,False,True
+$/saco 40 kilos,kg,40.0,True,False,True
+$/saco 50 kilos,kg,50.0,True,False,True
+$/saco 50 unidades,unidad,50.0,True,False,True
+$/saco 60 kilos,kg,60.0,True,False,True
+$/saco 75 unidades,unidad,75.0,True,False,True
+$/trenza 100 unidades,unidad,100.0,True,False,True
+$/trenza 25 unidades,unidad,25.0,True,False,True
+$/trenza 50 unidades,unidad,50.0,True,False,True
+$/unidad,unidad,1.0,True,True,True
